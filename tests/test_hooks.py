@@ -132,7 +132,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check("uninstall removes only the deny rules it added", merge("--uninstall") == mine)
     record = cfg / "claude-os-added-deny.json"
     good, bad = settings.read_bytes(), []
-    for path, data in ((settings, b"\xff\xfe"), (settings, b"[]"), (record, b"\xff\xfe"), (record, b"5")):
+    nested = (b'{"hooks": null}', b'{"hooks": {"Stop": "x"}}', b'{"env": []}', b'{"permissions": null}', b'{"permissions": {"deny": "x"}}')
+    for path, data in ((settings, b"\xff\xfe"), (settings, b"[]"), (record, b"\xff\xfe"), (record, b"5"), *((settings, n) for n in nested)):
         path.write_bytes(data)
         before = {f.name: f.read_bytes() for f in cfg.iterdir()}
         for args in ([], ["--uninstall"]):

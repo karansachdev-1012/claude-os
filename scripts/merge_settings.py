@@ -42,14 +42,25 @@ def load(path: Path, default: dict | list, hint: str = "") -> dict | list:
     return data
 
 
+def check_sections(current: dict) -> None:
+    """End the run if a section we edit has the wrong type, before anything is written."""
+    def need(name: str, value: object, kind: type) -> None:
+        if not isinstance(value, kind):
+            sys.exit(f"Settings not changed: \"{name}\" in {SETTINGS} should be a JSON {'object' if kind is dict else 'list'}. Fix it first.")
+    for name in ("hooks", "env", "permissions"):
+        need(name, current.get(name, {}), dict)
+    for event, entries in current.get("hooks", {}).items():
+        need(f"hooks.{event}", entries, list)
+    need("permissions.deny", current.get("permissions", {}).get("deny", []), list)
+
+
 def main() -> None:
     if not ROOT and not UNINSTALL:
         sys.exit("usage: merge_settings.py <root> [--uninstall]")
     CLAUDE_DIR.mkdir(parents=True, exist_ok=True)
     current = load(SETTINGS, {})
     added = load(ADDED_DENY, [], ", or delete it and remove claude-os's deny rules from settings.json by hand")
-    if SETTINGS.exists():
-        SETTINGS.with_name(f"settings.json.bak-{int(time.time())}").write_bytes(SETTINGS.read_bytes())
+    check_sections(current)
 
     hooks = current.setdefault("hooks", {})
     # strip previous claude-os entries
@@ -79,6 +90,8 @@ def main() -> None:
         elif perms.get("deny"):
             print("No record of which deny rules claude-os added, so permissions.deny was left as is. Review it by hand.")
 
+    if SETTINGS.exists():
+        SETTINGS.with_name(f"settings.json.bak-{int(time.time())}").write_bytes(SETTINGS.read_bytes())
     SETTINGS.write_text(json.dumps(current, indent=2), encoding="utf-8")
     if UNINSTALL:
         ADDED_DENY.unlink(missing_ok=True)
