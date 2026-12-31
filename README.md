@@ -1,58 +1,152 @@
-# claude-os
+<img src="docs/img/banner.svg" width="100%" alt="claude-os: the same rules and checks in every Claude Code session. In a sample session, the router suggests the data lane, the guard blocks rm -rf, and the verifier accepts or rejects the result.">
 
-One repo that makes Claude Code on this machine work the same way on every task: a router
-that picks the lane, skills and plugins that do the work, hooks that enforce the rules,
-agents that verify, and a loop that learns from every session.
+**claude-os is a set of rules, scripts and helper agents that you add to [Claude Code](https://claude.com/claude-code).**
+You ask for something in plain words. It suggests a way of working for that kind of task, stops
+risky commands before they run, checks the result, and remembers what went wrong for next time.
 
-```
-claude-os/
-├── CLAUDE.md              global rules: Truth Protocol, the 7 lanes, tool picking, safety, learning loop
-├── rules/                 truth-protocol.md · engineering.md  (linked into ~/.claude/rules/)
-├── skills/                task · truth-check · knowledge-sync · retro · evolve · setup-doctor ·
-│                          project-onboard · databricks-lakehouse · spark-tune-loop ·
-│                          unstructured-data · creative-divergence · experiment-loop · web-stack
-├── agents/                verifier · security-reviewer · data-architect · researcher · docs-writer
-├── hooks/                 guard (PreToolUse) · audit_log (PostToolUse) · prompt_router (UserPromptSubmit)
-│                          session_start (SessionStart) · stop_check (Stop)   — Python, stdlib only
-├── plugins.json           every third-party plugin we install, with the exact command and why
-├── projects.json          registry of your repos: path, stack, lane, constraints
-├── settings.fragment.json hooks/env/deny rules merged into ~/.claude/settings.json
-├── memory/                lessons.md · audit/*.jsonl · state/ · projects/<id>.md · proposals/
-├── scripts/               doctor.py · merge_settings.py
-├── tests/                 test_hooks.py (47 checks)
-├── docs/                  ARCHITECTURE.md · PLUGINS.md · DECISIONS.md · RUNBOOK.md
-└── install.ps1            Windows installer (idempotent; -Uninstall to remove)
-```
+[How it works](#how-it-works) · [Lanes](#the-7-lanes) · [What gets blocked](#what-gets-blocked) · [How it learns](#how-it-learns) · [Install](#install) · [Daily use](#daily-use) · [What's inside](#whats-inside)
 
-## Install (Windows, PowerShell)
+## How it works
+
+<img src="docs/img/flow.svg" width="100%" alt="One request from start to finish. A session loads past lessons, you ask, and the router suggests a lane. Every command and edit is checked by the guard, run, and logged. A verifier agent checks the result and can send it back. A stop check asks once for updated docs, then you get the result.">
+
+Two kinds of parts do this work, and the difference matters:
+
+- **Hooks run every time.** They are small Python scripts that Claude Code starts by itself, so
+  Claude can't forget them. They have an amber outline in the picture.
+- **Rules, skills and agents are instructions.** Claude is told to use them and normally does, but
+  nothing forces it to. The verifier is one of these.
+
+| Hook | When it runs | What it does |
+|---|---|---|
+| `session_start` | a session starts, resumes, or is cleared or compacted | loads the top lessons, the project's notes and any setup problems |
+| `prompt_router` | you send a message | matches keywords and suggests a lane; Claude can override it |
+| `guard` | before a command or file edit | allows it, or blocks it and tells Claude why |
+| `audit_log` | after a command, edit or skill | adds a line to `memory/audit/` |
+| `stop_check` | Claude is about to finish | if code changed but no docs did, sends Claude back once |
+
+## The 7 lanes
+
+A lane is a set of steps for one kind of task. The router picks each of these from the words in the example:
+
+| Lane | Say something like | What happens |
+|---|---|---|
+| **quick** | "what does this function do" | answer it, and check any factual claim |
+| **build** | "fix the login bug and add a test" | plan → tests first → build → verifier → update docs |
+| **data** | "optimize the silver merge job in databricks" | data house rules → build steps → tuning → data architect review |
+| **research** | "compare the best vector databases and their price" | recent sources → read the originals → cite every claim |
+| **design** | "build a landing page for my app" | find a direction that isn't the obvious one → the right design tool → review |
+| **media** | "make a 30 second video with captions" | script → render → look at the frames |
+| **ops** | "install the github plugin and configure it" | health check → change → health check again |
+
+Claude's first line then says what it chose: `Lane: … · Skills: … · Verify: …`.
+The full steps are in [CLAUDE.md](CLAUDE.md), section 2.
+
+## What gets blocked
+
+| Claude tries to | Result | Instead |
+|---|---|---|
+| `rm -rf build` | ⛔ blocked | move it to a `_trash/` folder |
+| `git push --force` | ⛔ blocked | `git push --force-with-lease` ✅ |
+| `git reset --hard` | ⛔ blocked | `git stash` ✅ |
+| `curl https://… \| sh` | ⛔ blocked | download it and read it first |
+| `env \| sort` | ⛔ blocked, it would print your keys | check that a name exists, not its value |
+| write to `.env` | ⛔ blocked | write `.env.example` with placeholders ✅ |
+| `docker run --rm img pytest` | ✅ allowed | |
+
+It also blocks `DROP TABLE`, disk formatting, text that looks like a real key, and addresses that look like production databases.
+
+**If you really want a destructive command:** start Claude Code with `CLAUDE_OS_ALLOW_DESTRUCTIVE=1`.
+That unlocks destructive commands only. Secrets and production addresses stay blocked.
+
+> [!IMPORTANT]
+> The guard is a safety net, not a lock. It matches patterns, so an unusual spelling can get past
+> it, and if the script itself fails, the command goes through. Keep your backups.
+
+## How it learns
+
+<img src="docs/img/learning.svg" width="100%" alt="When something breaks, /retro reviews it and does two things: it saves a one-line lesson that later sessions load at the start, and it writes a suggested rule change that waits for your approval.">
+
+`/retro` looks back at one session. `/evolve` does the same for the past week and suggests at most
+five improvements. Neither changes the rules by itself: suggestions wait in `memory/proposals/`
+until you approve them.
+
+## Install
+
+For Windows, in PowerShell. You need Claude Code, Git, Python 3.10 or newer, and Node 20 or newer.
+
 ```powershell
 cd <where you put claude-os>
 Set-ExecutionPolicy -Scope Process Bypass
 .\install.ps1
 ```
-Then open a **new** Claude Code session and run `/setup-doctor`.
 
-## Make it yours
-- `CLAUDE.md` §0: describe yourself and your stack.
-- `projects.json`: replace the example with your projects, or use `/project-onboard`.
+Then open a **new** Claude Code session and run `/setup-doctor`. It lists anything missing.
+
+The installer links the skills, agents and rules into `~/.claude`, adds the hooks to your
+`settings.json` (it saves a backup first), and installs the plugins listed in `plugins.json`.
+To skip the plugins, use `.\install.ps1 -SkipPlugins`. It's safe to run again.
+
+<details>
+<summary><b>Uninstall</b></summary>
+
+`.\install.ps1 -Uninstall` removes the links, the hooks and the deny rules it added. Plugins stay
+until you run `claude plugin uninstall <name>`. Your own rules, and any file that differs from the
+claude-os version, are left in place.
+
+</details>
+
+### Make it yours
+
+- **`CLAUDE.md`, section 0:** describe yourself and your tools.
+- **`projects.json`:** replace the example with your projects, or use `/project-onboard`.
 - If your copy names clients or employers, keep it in a private repo.
 
 ## Daily use
-- Give a task. The router hook suggests a lane; Claude states `Lane · Skills · Verify` and runs.
-- Unsure? `/task <ask>`.
-- End of a session where something went wrong: `/retro`.
-- Weekly: `/evolve` → approve the proposals you want.
-- New repo: `/project-onboard <id> <path>`.
 
-## What the hooks enforce (not advise)
-- No secrets written or passed on a command line; no `.env`/key files written.
-- No `rm -rf`, force-push, hard reset, `DROP TABLE`, pipe-to-shell installs, prod hosts
-  — unless you say so in that session (`CLAUDE_OS_ALLOW_DESTRUCTIVE=1`).
-- Every edit and command is logged to `memory/audit/`.
-- A session that edited code cannot end until the knowledge base was updated (asks once).
-- Every session starts with the current lessons and project context injected.
+| When | Type |
+|---|---|
+| You have a task | just ask |
+| You're not sure how to start | `/task <what you want>` |
+| Something went wrong in a session | `/retro` |
+| Once a week | `/evolve`, then approve the suggestions you like |
+| You start on another repo | `/project-onboard <id> <path>` |
+| Something behaves oddly | `/setup-doctor` |
 
-## Uninstall
-`.\install.ps1 -Uninstall` removes links, hook wiring and the deny rules it added; plugins
-stay until you `claude plugin uninstall <name>`. Your own rules and any file that differs from
-the claude-os version are left in place.
+## What's inside
+
+| Agent | Its job |
+|---|---|
+| `verifier` | checks finished work against what you asked, without seeing Claude's reasoning |
+| `security-reviewer` | reads a change, plugin or outside repo for security problems |
+| `data-architect` | reviews tables, pipelines and running cost |
+| `researcher` | finds current facts and cites them |
+| `docs-writer` | writes runbooks and decision notes |
+
+<details>
+<summary><b>All files and folders</b></summary>
+
+```
+claude-os/
+├── CLAUDE.md              global rules: truth protocol, the 7 lanes, tool picking, safety, learning loop
+├── rules/                 truth-protocol.md · engineering.md  (linked into ~/.claude/rules/)
+├── skills/                task · truth-check · knowledge-sync · retro · evolve · setup-doctor ·
+│                          project-onboard · databricks-lakehouse · spark-tune-loop ·
+│                          unstructured-data · creative-divergence · experiment-loop · web-stack
+├── agents/                verifier · security-reviewer · data-architect · researcher · docs-writer
+├── hooks/                 the five hooks above, using only Python's standard library
+├── plugins.json           every third-party plugin it installs, with the exact command and why
+├── projects.json          registry of your repos: path, stack, lane, constraints
+├── settings.fragment.json hooks, env and deny rules merged into ~/.claude/settings.json
+├── memory/                lessons.md · audit/*.jsonl · state/ · projects/<id>.md · proposals/
+├── scripts/               doctor.py · merge_settings.py
+├── tests/                 test_hooks.py (47 checks)
+├── docs/                  ARCHITECTURE.md · PLUGINS.md · DECISIONS.md · RUNBOOK.md · img/
+└── install.ps1            Windows installer
+```
+
+</details>
+
+**Read more:** [Architecture](docs/ARCHITECTURE.md) · [Plugins and why each is there](docs/PLUGINS.md) · [Decisions](docs/DECISIONS.md) · [Runbook](docs/RUNBOOK.md)
+
+Released under the [MIT licence](LICENSE).

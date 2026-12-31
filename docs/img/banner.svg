@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="banner-title banner-desc">
+<title id="banner-title">claude-os</title>
+<desc id="banner-desc">A sample session: the router suggests a lane, the guard blocks a risky delete, and the verifier accepts or rejects the result.</desc>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#A9B1BC"/></marker><marker id="red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#EE7267"/></marker></defs>
+<rect width="960" height="320" rx="10" fill="#171A1F"/>
+<text x="40" y="124" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="400" fill="#F3EEE4" text-anchor="start">claude-os</text>
+<text x="42" y="170" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#F3EEE4" text-anchor="start">The same rules and checks</text>
+<text x="42" y="200" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#F3EEE4" text-anchor="start">in every Claude Code session.</text>
+<text x="42" y="268" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A9B1BC" text-anchor="start">5 hooks · 13 skills · 5 agents · 7 lanes</text>
+<rect x="424" y="36" width="496" height="248" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="448" y="76" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#A9B1BC" text-anchor="start">you</text>
+<text x="536" y="76" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">optimize the silver merge job in databricks</text>
+<text x="448" y="116" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F2A541" text-anchor="start">router</text>
+<text x="536" y="116" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">suggested lane: data</text>
+<text x="448" y="156" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#A9B1BC" text-anchor="start">claude</text>
+<text x="536" y="156" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">rm -rf build</text>
+<text x="448" y="196" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#EE7267" text-anchor="start">guard</text>
+<text x="536" y="196" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#EE7267" text-anchor="start">BLOCKED by claude-os guard: 'rm -rf'</text>
+<text x="536" y="218" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#EE7267" text-anchor="start">is destructive. Ask the user explicitly.</text>
+<text x="448" y="258" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#86C98A" text-anchor="start">verifier</text>
+<text x="536" y="258" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">ACCEPT, or REJECT with a fix list</text>
+</svg>

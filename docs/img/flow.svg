@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 544" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">One request, start to finish</title>
+<desc id="flow-desc">Context loads, you ask, the router suggests a lane, every action is guarded and logged, a verifier checks the result, and a stop check asks for docs.</desc>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#A9B1BC"/></marker><marker id="red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#EE7267"/></marker></defs>
+<rect width="960" height="544" rx="10" fill="#171A1F"/>
+<text x="40" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="400" fill="#F3EEE4" text-anchor="start">One request, start to finish</text>
+<rect x="600" y="28" width="16" height="16" rx="3" fill="#20242B" stroke="#F2A541" stroke-width="1.5"/>
+<text x="626" y="41" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">Hook: a script Claude Code runs every time</text>
+<path d="M280 112H356" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M600 112H676" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M800 152V260" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="264" y="208" width="672" height="160" rx="8" fill="none" stroke="#4A515D" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="280" y="240" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">Claude works. Repeats for every command and edit.</text>
+<path d="M680 304H644" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M480 304H444" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M360 344V428" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M480 472H516" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M720 472H756" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M280 472H168Q160 472 160 464V244Q160 236 168 236H260" fill="none" stroke="#EE7267" stroke-width="1.5" marker-end="url(#red)" stroke-dasharray="5 4"/>
+<text x="148" y="384" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#EE7267" text-anchor="end">REJECT:</text>
+<text x="148" y="402" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="13" font-weight="400" fill="#EE7267" text-anchor="end">fix it</text>
+<rect x="40" y="72" width="240" height="80" rx="6" fill="#20242B" stroke="#F2A541" stroke-width="1.5"/>
+<text x="56" y="94" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#F2A541" text-anchor="start">session start</text>
+<text x="56" y="117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Load context</text>
+<text x="56" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">past lessons, project notes</text>
+<rect x="360" y="72" width="240" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="376" y="94" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">you</text>
+<text x="376" y="117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Ask for something</text>
+<text x="376" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">in plain words</text>
+<rect x="680" y="72" width="240" height="80" rx="6" fill="#20242B" stroke="#F2A541" stroke-width="1.5"/>
+<text x="696" y="94" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#F2A541" text-anchor="start">router</text>
+<text x="696" y="117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Suggest a lane</text>
+<text x="696" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">which steps and tools to use</text>
+<rect x="680" y="264" width="240" height="80" rx="6" fill="#20242B" stroke="#F2A541" stroke-width="1.5"/>
+<text x="696" y="286" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#F2A541" text-anchor="start">guard</text>
+<text x="696" y="309" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Check it first</text>
+<text x="696" y="330" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">allow, or block and say why</text>
+<rect x="480" y="264" width="160" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="496" y="286" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">claude code</text>
+<text x="496" y="309" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Run it</text>
+<text x="496" y="330" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">command or edit</text>
+<rect x="280" y="264" width="160" height="80" rx="6" fill="#20242B" stroke="#F2A541" stroke-width="1.5"/>
+<text x="296" y="286" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#F2A541" text-anchor="start">audit log</text>
+<text x="296" y="309" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Write it down</text>
+<text x="296" y="330" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">one line per action</text>
+<rect x="280" y="432" width="200" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="296" y="454" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">verifier agent</text>
+<text x="296" y="477" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Check the result</text>
+<text x="296" y="498" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">without Claude's reasons</text>
+<rect x="520" y="432" width="200" height="80" rx="6" fill="#20242B" stroke="#F2A541" stroke-width="1.5"/>
+<text x="536" y="454" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#F2A541" text-anchor="start">stop check</text>
+<text x="536" y="477" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Docs updated?</text>
+<text x="536" y="498" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">reminds once if not</text>
+<rect x="760" y="432" width="160" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="776" y="454" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">done</text>
+<text x="776" y="477" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">You get it</text>
+<text x="776" y="498" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">with what was tested</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" role="img" aria-labelledby="learning-title learning-desc">
+<title id="learning-title">How claude-os learns</title>
+<desc id="learning-desc">A mistake goes through /retro and becomes a saved lesson loaded next session, plus a rule suggestion that waits for your approval.</desc>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#A9B1BC"/></marker><marker id="red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#EE7267"/></marker></defs>
+<rect width="960" height="312" rx="10" fill="#171A1F"/>
+<text x="40" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="400" fill="#F3EEE4" text-anchor="start">How it learns</text>
+<path d="M240 176H276" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M440 164H464Q472 164 472 156V120Q472 112 480 112H516" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M440 188H464Q472 188 472 196V232Q472 240 480 240H516" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M720 112H756" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<path d="M720 240H756" fill="none" stroke="#A9B1BC" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="40" y="136" width="200" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="56" y="158" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">this session</text>
+<text x="56" y="181" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Something breaks</text>
+<text x="56" y="202" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">a mistake or correction</text>
+<rect x="280" y="136" width="160" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="296" y="158" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">/retro</text>
+<text x="296" y="181" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Review it</text>
+<text x="296" y="202" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">from the evidence</text>
+<rect x="520" y="72" width="200" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="536" y="94" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">lessons.md</text>
+<text x="536" y="117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Save a lesson</text>
+<text x="536" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">one short line</text>
+<rect x="760" y="72" width="160" height="80" rx="6" fill="#20242B" stroke="#F2A541" stroke-width="1.5"/>
+<text x="776" y="94" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#F2A541" text-anchor="start">next session</text>
+<text x="776" y="117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Loaded at start</text>
+<text x="776" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">the top 8 lessons</text>
+<rect x="520" y="200" width="200" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="536" y="222" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">proposals/</text>
+<text x="536" y="245" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Suggest a rule</text>
+<text x="536" y="266" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">the exact change, in a file</text>
+<rect x="760" y="200" width="160" height="80" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
+<text x="776" y="222" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#A9B1BC" text-anchor="start">you</text>
+<text x="776" y="245" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F3EEE4" text-anchor="start">Approve or not</text>
+<text x="776" y="266" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B1BC" text-anchor="start">rules wait for you</text>
+</svg>
