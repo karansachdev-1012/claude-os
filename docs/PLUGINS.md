@@ -51,7 +51,7 @@ ElevenLabs · context7: `CONTEXT7_API_KEY` (required). All in the user environme
 
 ## Reference only / watch list / skipped
 - **Reference**: karpathy/autoresearch (loop lives in `experiment-loop` + `spark-tune-loop`), anthropics/claude-cookbooks.
-- **Watch** (`/evolve` re-checks): scrolltide/ai-studio-skill, Aaryan1524/Visualize, 21st-dev/skill (external service; publishing needs an API key; shadcn CLI used instead).
+- **Watch** (`/evolve` re-checks): scrolltide/ai-studio-skill, Aaryan1524/Visualize, 21st-dev/skill (external service; publishing themes or templates needs an API key; shadcn CLI used instead).
 - **Skipped**: agent-reach (reuses Chrome logins, one site at a time; agent follows a remote install file), crewAI (second orchestrator), onyx (full RAG platform), rea (reverse engineering).
 
 ## claude.ai side (not Claude Code)
