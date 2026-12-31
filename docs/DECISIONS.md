@@ -92,3 +92,14 @@ only shell. Source: code.claude.com/docs/en/tools-reference and /hooks, read 202
 aliases. No `PowerShell(...)` deny rules were added, because one would switch the tool back on.
 
 **Consequences.** Existing installs must re-run `install.ps1` to pick up the new matcher.
+
+## 2026-12-30 — Guard patterns match where a command starts
+
+**Context.** The guard matched words anywhere, so `docker run --rm ... -r a -f b` was blocked, while
+indirect forms such as `cmd /c rd /s /q` and `git push origin +main` got through.
+
+**Decision.** Newer delete, `iex` and `type` patterns only match where a command can start. Force-push
+flags must belong to the `git push` itself, and `env` after `venv`, `ls` or `cd` is a folder name. The
+older `rm -rf` and `Remove-Item -Recurse -Force` patterns still match anywhere, to stay strict.
+
+**Consequences.** It is still a pattern list, so unusual forms can get through. It is a safety net.

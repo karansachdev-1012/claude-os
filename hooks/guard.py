@@ -29,24 +29,33 @@ SECRET_VALUE = re.compile(
 PROTECTED_FILES = re.compile(
     r"(^|[\\/])(\.env(?!\.(example|sample|template)$)(\.[^\\/]*)?|.*\.pem|.*\.key|id_rsa.*|.*credentials.*\.json|secrets?\.ya?ml)$", re.I)
 
+# Where a command can start, so a word inside an option (--rm) or a message does not count.
+CMD = (r"(?:^|[;&|({\n]|\s-c\w*\s+[\"']?|\bcmd(?:\.exe)?\s+//?c\s+[\"']?"
+       r"|\b(?:sudo|xargs(?:\s+-\S+)*|exec|then|do|else|git)\s+)\s*(?:/\S*/)?")
+# The rest of that command. A backtick continues a PowerShell line; the limit keeps long input fast.
+ARGS = r"(?:[^|;&\n]|`\r?\n){0,500}?"
+GIT = r"\bgit(?:\s+-[cC]\s+(?:\"[^\"]*\"|'[^']*'|\S+))*\s+"
+DELETE = r"(?:Remove-Item|rm|ri|del|erase|rd|rmdir)\b"
+
 DESTRUCTIVE_SHELL = [
     (re.compile(r"\brm\s+-[a-zA-Z]*r[a-zA-Z]*f|\brm\s+-[a-zA-Z]*f[a-zA-Z]*r"), "rm -rf"),
     (re.compile(r"\bRemove-Item\b.*-Recurse.*-Force|\bRemove-Item\b.*-Force.*-Recurse", re.I), "Remove-Item -Recurse -Force"),
-    # Aliases and short flags (rm -r -fo), within one command; a backtick continues the line.
-    (re.compile(r"\b(?:Remove-Item|rm|ri|del|erase|rd|rmdir)\b(?=(?:[^|;&\n]|`\r?\n)*\s-r(?:e\w*)?\b)(?=(?:[^|;&\n]|`\r?\n)*\s-f(?:o\w*)?\b)", re.I),
-     "recursive forced delete"),
-    (re.compile(r"\brmdir\s+/s", re.I), "rmdir /s"),
-    (re.compile(r"\bdel\s+/[fq]", re.I), "del /f"),
-    (re.compile(r"\bgit\s+push\b.*(--force|-f\b)(?!-with-lease)"), "git push --force"),
-    (re.compile(r"\bgit\s+reset\s+--hard"), "git reset --hard"),
-    (re.compile(r"\bgit\s+clean\s+-[a-zA-Z]*f"), "git clean -f"),
-    (re.compile(r"\bgit\s+branch\s+-D\b"), "git branch -D"),
-    (re.compile(r"\bgit\s+checkout\s+--\s+\."), "git checkout -- ."),
+    (re.compile(rf"{CMD}{DELETE}(?={ARGS}\s-r(?:e\w*)?\b)(?={ARGS}\s-f(?:o\w*)?\b)", re.I), "recursive forced delete"),
+    (re.compile(rf"\b(?:Get-ChildItem|gci|dir|ls)\b(?={ARGS}\s-r(?:e\w*)?\b){ARGS}\|\s*{DELETE}{ARGS}\s-f(?:o\w*)?\b", re.I), "recursive forced delete"),
+    (re.compile(rf"\brmdir\s+/s|{CMD}(?:rmdir|rd)\b{ARGS}\s//?s\b", re.I), "rmdir /s"),
+    (re.compile(rf"\bdel\s+/[fq]|{CMD}(?:del|erase)\b{ARGS}\s//?[fsq]\b", re.I), "del /f /s /q"),
+    (re.compile(rf"{GIT}push\b{ARGS}\s(?:--force|-[a-zA-Z]*f[a-zA-Z]*|\+[\w/]\S*)(?![\w-])"), "git push --force"),
+    (re.compile(rf"{GIT}reset\s+--hard"), "git reset --hard"),
+    (re.compile(rf"{GIT}clean\s+-[a-zA-Z]*f"), "git clean -f"),
+    (re.compile(rf"{GIT}branch\s+-D\b"), "git branch -D"),
+    (re.compile(rf"{GIT}checkout\s+--\s+\."), "git checkout -- ."),
     (re.compile(r"\bDROP\s+(TABLE|SCHEMA|DATABASE|CATALOG)\b", re.I), "DROP TABLE/SCHEMA/DATABASE"),
     (re.compile(r"\bTRUNCATE\s+TABLE\b", re.I), "TRUNCATE TABLE"),
     (re.compile(r"\bformat\s+[a-z]:", re.I), "format drive"),
     (re.compile(r"\bdiskpart\b|\bFormat-Volume\b|\bClear-Disk\b", re.I), "disk wipe"),
-    (re.compile(r"curl[^|]*\|\s*(ba)?sh\b|\b(?:iwr|irm|curl|wget|Invoke-WebRequest|Invoke-RestMethod)\b[^|]*\|\s*iex\b|\biex\s*[(\"'$&]|Invoke-Expression", re.I), "pipe-to-shell install"),
+    (re.compile(r"\b(?:curl|wget)\b[^|]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|\|\s*iex\b|Invoke-Expression"
+                rf"|(?:{CMD}|=\s*)iex\s*[(\"'$&]"
+                r"|\[scriptblock\]::Create\b.{0,200}\b(?:irm|iwr|Invoke-RestMethod|Invoke-WebRequest|DownloadString)\b", re.I), "pipe-to-shell install"),
 ]
 
 # Commands that print stored credentials into the transcript, or carry a literal secret value.
@@ -54,8 +63,10 @@ LEAKY_COMMANDS = [
     (re.compile(r"\bclaude\s+mcp\s+(list|get)\b"), "claude mcp list/get prints stored MCP credentials into the session"),
     (re.compile(r"--(api[-_]?key|token|password|secret)[=\s]+(?!\$env:|\$\{?[A-Z_]|%[A-Z_]+%)['\"]?[A-Za-z0-9_\-]{12,}", re.I),
      "a literal secret value on the command line (use an environment variable reference instead)"),
-    (re.compile(r"\b(printenv|(?:Get-ChildItem|gci|dir|ls)\s+(?:-Path\s+)?env:[\\/*]*|env)\s*$", re.I), "dumping the whole environment exposes keys"),
-    (re.compile(r"\b(?:cat|gc|Get-Content)\b[^|]*\.claude\.json|\btype\s+\S*\.claude\.json", re.I), "printing .claude.json exposes MCP credentials"),
+    (re.compile(r"\b(?:printenv|(?:Get-ChildItem|gci|dir|ls|Get-Item|gi)\s+(?:-Path\s+)?env:[\\/*]*|(?<!venv )(?<!ls )(?<!cd )env)"
+                r"\s*(?:$|\|\s*(?:sort|less|more|cat|head|tail|tee|ft|fl|Sort-Object|Format-\w+|Out-\w+)\b)", re.I),
+     "dumping the whole environment exposes keys"),
+    (re.compile(r"\b(?:cat|gc|Get-Content)\b[^|]*\.claude\.json|" + CMD + r"type\s+\S*\.claude\.json", re.I), "printing .claude.json exposes MCP credentials"),
 ]
 
 # Hosts/keywords that mean production. Extend in projects.json later if needed.
