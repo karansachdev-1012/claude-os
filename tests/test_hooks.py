@@ -105,6 +105,11 @@ with tempfile.TemporaryDirectory() as tmp:
     check("session_start injects lessons", "never guess a column name" in out, out)
     rc, out, err = run("session_start.py", {"session_id": sid, "source": "compact", "cwd": "C:/nowhere"})
     check("session_start compact reminder", "compacted" in out, out)
+    (ROOT_TMP / "memory" / "proposals").mkdir()
+    (ROOT_TMP / "memory" / "proposals" / "waiting.md").write_text("x", encoding="utf-8")
+    (ROOT_TMP / "memory" / "proposals" / "done.applied.md").write_text("x", encoding="utf-8")
+    rc, out, err = run("session_start.py", {"session_id": sid, "source": "startup", "cwd": "C:/nowhere"})
+    check("session_start counts only unapplied proposals", "1 /evolve proposal(s)" in out and "done.applied" not in out, out)
 
     # --- router -----------------------------------------------------------------
     def lane(prompt):

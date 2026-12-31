@@ -50,7 +50,7 @@ def health() -> list[str]:
             issues.append(f"{exe} not on PATH ({why})")
     proposals = MEMORY / "proposals"
     if proposals.exists():
-        pending = [p.name for p in proposals.glob("*.md")]
+        pending = [p.name for p in proposals.glob("*.md") if not p.name.endswith(".applied.md")]
         if pending:
             issues.append(f"{len(pending)} /evolve proposal(s) waiting for the user: {', '.join(pending[:3])}")
     return issues

@@ -34,6 +34,7 @@ Window: last $ARGUMENTS days (default 7).
    skills, install/uninstall command for plugins) · how we will know it worked · rollback.
 4. **Report** to the user: a table of the proposals with one line each, then the question
    "Apply which?". Apply only the ones they name, then run `setup-doctor` and `knowledge-sync`.
+   Rename each applied proposal to `<name>.applied.md`; it then stops counting as pending.
 
 ## Rules
 - Never change CLAUDE.md, rules, hooks, settings, or installed plugins without the user's word.

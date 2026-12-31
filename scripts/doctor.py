@@ -131,7 +131,7 @@ def main() -> None:
             ok = any(name == w or name.startswith(w) for name in plugs for w in wanted)
             add(f"plugin: {p['id']}", ok, "installed" if ok else p["install"], warn=(p.get("name_confidence") == "medium"))
 
-    pending = sorted((ROOT / "memory" / "proposals").glob("*.md")) if (ROOT / "memory" / "proposals").exists() else []
+    pending = sorted(p for p in (ROOT / "memory" / "proposals").glob("*.md") if not p.name.endswith(".applied.md"))
     add("pending /evolve proposals", not pending, ", ".join(x.name for x in pending) or "none", warn=True)
 
     # persist for diffing
