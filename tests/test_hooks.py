@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -114,6 +115,32 @@ with tempfile.TemporaryDirectory() as tmp:
     # Empty PATH keeps the doctor from calling node/claude, so this stays fast.
     rc, out, err = run("../scripts/doctor.py", {}, {"PATH": "", "CLAUDE_CONFIG_DIR": str(ROOT_TMP / "no-config")})
     check("doctor lists only unapplied proposals", "proposals: waiting.md" in out and "done.applied" not in out, out + err)
+
+    # --- uninstall ---------------------------------------------------------------
+    cfg = ROOT_TMP / "config"
+    cfg.mkdir()
+    settings = cfg / "settings.json"
+    env = {**os.environ, "CLAUDE_CONFIG_DIR": str(cfg)}
+
+    def merge(*args: str) -> list[str]:
+        subprocess.run([PY, str(ROOT / "scripts" / "merge_settings.py"), ROOT.as_posix(), *args], env=env, check=True, capture_output=True)
+        return json.loads(settings.read_text(encoding="utf-8"))["permissions"]["deny"]
+    mine = ["Read(**/.env)", "Bash(my-own-rule:*)"]  # the first is also a claude-os rule
+    settings.write_text(json.dumps({"permissions": {"deny": mine}}), encoding="utf-8")
+    merge()
+    check("install adds deny rules", len(merge()) > len(mine))  # second run: a re-install must not lose the record
+    check("uninstall removes only the deny rules it added", merge("--uninstall") == mine)
+    powershell = shutil.which("powershell")
+    if powershell:
+        for d in ("agents", "rules"):
+            (cfg / d).mkdir()
+        shutil.copy(ROOT / "agents" / "verifier.md", cfg / "agents")
+        (cfg / "agents" / "researcher.md").write_text("my own agent", encoding="utf-8")
+        shutil.copy(ROOT / "rules" / "engineering.md", cfg / "rules" / "claude-os-engineering.md")
+        p = subprocess.run([powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "install.ps1"), "-Uninstall"],
+                           env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        left = sorted(f.name for d in ("agents", "rules") for f in (cfg / d).iterdir())
+        check("uninstall removes copied files but keeps different ones", p.returncode == 0 and left == ["researcher.md"], f"{left} {p.stdout[-600:]}{p.stderr[-600:]}")
 
     # --- router -----------------------------------------------------------------
     def lane(prompt):

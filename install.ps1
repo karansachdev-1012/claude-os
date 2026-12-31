@@ -7,9 +7,9 @@
   Set-ExecutionPolicy -Scope Process Bypass
   .\install.ps1            # full install
   .\install.ps1 -SkipPlugins
-  .\install.ps1 -Uninstall # removes links + hook wiring; leaves plugins alone
+  .\install.ps1 -Uninstall # removes links, hook wiring and added deny rules; leaves plugins alone
 
-  Safe to re-run. Nothing is deleted except claude-os's own junctions/links.
+  Safe to re-run. Nothing is deleted except claude-os's own links and unchanged copies.
 #>
 [CmdletBinding()]
 param(
@@ -42,8 +42,13 @@ function Link-Item([string]$target, [string]$link) {
   }
   Ok "$link -> $target"
 }
-function Unlink-Item([string]$link) {
-  if (Test-Path $link) { $i = Get-Item $link -Force; if ($i.LinkType) { $i.Delete(); Ok "removed $link" } }
+function Unlink-Item([string]$link, [string]$target) {
+  if (-not (Test-Path $link)) { return }
+  $i = Get-Item $link -Force
+  # Link-Item copies files when it cannot hardlink; only an unchanged copy is safe to delete.
+  $isCopy = -not $i.PSIsContainer -and (Get-FileHash $link).Hash -eq (Get-FileHash $target).Hash
+  if ($i.LinkType -or $isCopy) { $i.Delete(); Ok "removed $link" }
+  else { Warn "left in place, it differs from the claude-os version; delete it yourself if it is an old copy: $link" }
 }
 
 # ---------- 0. prerequisites ----------
@@ -62,9 +67,9 @@ New-Item -ItemType Directory -Force -Path $ClaudeDir, "$ClaudeDir\skills", "$Cla
 
 if ($Uninstall) {
   Step "Uninstall"
-  Get-ChildItem "$Root\skills" -Directory | ForEach-Object { Unlink-Item "$ClaudeDir\skills\$($_.Name)" }
-  Get-ChildItem "$Root\agents" -File | ForEach-Object { Unlink-Item "$ClaudeDir\agents\$($_.Name)" }
-  Get-ChildItem "$Root\rules" -File | ForEach-Object { Unlink-Item "$ClaudeDir\rules\claude-os-$($_.Name)" }
+  Get-ChildItem "$Root\skills" -Directory | ForEach-Object { Unlink-Item "$ClaudeDir\skills\$($_.Name)" $_.FullName }
+  Get-ChildItem "$Root\agents" -File | ForEach-Object { Unlink-Item "$ClaudeDir\agents\$($_.Name)" $_.FullName }
+  Get-ChildItem "$Root\rules" -File | ForEach-Object { Unlink-Item "$ClaudeDir\rules\claude-os-$($_.Name)" $_.FullName }
   & python "$Root\scripts\merge_settings.py" $RootFwd --uninstall
   $md = "$ClaudeDir\CLAUDE.md"
   if (Test-Path $md) { (Get-Content $md) | Where-Object { $_ -notmatch 'claude-os' } | Set-Content $md; Ok "removed claude-os import from $md" }

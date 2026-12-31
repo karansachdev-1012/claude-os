@@ -19,7 +19,7 @@ claude-os/
 ├── settings.fragment.json hooks/env/deny rules merged into ~/.claude/settings.json
 ├── memory/                lessons.md · audit/*.jsonl · state/ · projects/<id>.md · proposals/
 ├── scripts/               doctor.py · merge_settings.py
-├── tests/                 test_hooks.py (37 checks)
+├── tests/                 test_hooks.py (40 checks)
 ├── docs/                  ARCHITECTURE.md · PLUGINS.md · DECISIONS.md · RUNBOOK.md
 └── install.ps1            Windows installer (idempotent; -Uninstall to remove)
 ```
@@ -53,5 +53,6 @@ Then open a **new** Claude Code session and run `/setup-doctor`.
 - Every session starts with the current lessons and project context injected.
 
 ## Uninstall
-`.\install.ps1 -Uninstall` removes links and hook wiring; plugins stay until you
-`claude plugin uninstall <name>`.
+`.\install.ps1 -Uninstall` removes links, hook wiring and the deny rules it added; plugins
+stay until you `claude plugin uninstall <name>`. Your own rules and any file that differs from
+the claude-os version are left in place.

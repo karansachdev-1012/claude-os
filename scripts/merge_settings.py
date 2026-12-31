@@ -3,7 +3,8 @@
 Usage: python scripts/merge_settings.py <root-forward-slashes> [--uninstall]
 - hooks: appends claude-os entries; removes previous claude-os entries first (idempotent).
 - env: sets CLAUDE_OS_ROOT.
-- permissions.deny: union.
+- permissions.deny: union. The rules we add are recorded in claude-os-added-deny.json next to
+  settings.json, so uninstall removes those and never a rule the user already had.
 Backs up the existing file to settings.json.bak-<timestamp>.
 """
 from __future__ import annotations
@@ -18,6 +19,7 @@ ROOT = sys.argv[1].replace("\\", "/") if len(sys.argv) > 1 else None
 UNINSTALL = "--uninstall" in sys.argv
 CLAUDE_DIR = Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude"))
 SETTINGS = CLAUDE_DIR / "settings.json"
+ADDED_DENY = CLAUDE_DIR / "claude-os-added-deny.json"
 MARK = "claude-os/hooks/"
 
 
@@ -39,6 +41,7 @@ def main() -> None:
             sys.exit(f"Refusing to touch {SETTINGS}: it is not valid JSON ({e}). Fix it first.")
         SETTINGS.with_name(f"settings.json.bak-{int(time.time())}").write_text(txt, encoding="utf-8")
 
+    added = json.loads(ADDED_DENY.read_text(encoding="utf-8")) if ADDED_DENY.exists() else []
     hooks = current.setdefault("hooks", {})
     # strip previous claude-os entries
     for ev in list(hooks.keys()):
@@ -56,10 +59,20 @@ def main() -> None:
         for d in frag.get("permissions", {}).get("deny", []):
             if d not in deny:
                 deny.append(d)
+                added.append(d)
+        if added:
+            ADDED_DENY.write_text(json.dumps(added, indent=2), encoding="utf-8")
     else:
         current.get("env", {}).pop("CLAUDE_OS_ROOT", None)
+        perms = current.get("permissions", {})
+        if added:
+            perms["deny"] = [d for d in perms.get("deny", []) if d not in added]
+        elif perms.get("deny"):
+            print("No record of which deny rules claude-os added, so permissions.deny was left as is. Review it by hand.")
 
     SETTINGS.write_text(json.dumps(current, indent=2), encoding="utf-8")
+    if UNINSTALL:
+        ADDED_DENY.unlink(missing_ok=True)
     print(f"{'Removed claude-os from' if UNINSTALL else 'Merged claude-os into'} {SETTINGS}")
 
 
