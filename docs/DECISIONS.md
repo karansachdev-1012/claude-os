@@ -72,3 +72,11 @@ rises; `/evolve` must report unused plugins monthly and propose removals.
 
 **Decision.** The router hint now names the tool per design job (app UI, marketing page, existing
 screen). `/retro` reads the UTC-dated log and filters by session.
+
+## 2026-12-30 — Rules for installers and public releases
+
+**Context.** Uninstall gaps took several rounds to close, and some claims about other projects were
+published before they were checked.
+
+**Decision.** `rules/engineering.md` now covers both: check every input before the first write and
+undo only what was recorded, and check a repo's content and claims before it goes public.

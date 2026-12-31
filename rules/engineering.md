@@ -15,6 +15,13 @@
 - Never commit generated artifacts, data, or `.env`. `.gitignore` is part of the task.
 - PR description: what, why, how verified, what was not verified.
 
+## Installers and public releases
+- Scripts that change user config: read and check every input before the first write, stop on
+  any failed step, and undo only what the script recorded adding. Test install, re-install,
+  uninstall, and a damaged config in a throwaway folder.
+- Before a repo goes public: fresh history, a personal-data scan, a licence, and every claim
+  about someone else's project checked at its source.
+
 ## Data engineering specifics
 - Medallion by default (bronze raw → silver conformed → gold served). State the grain of
   every table in its DDL comment.
