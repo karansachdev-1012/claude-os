@@ -19,7 +19,7 @@ claude-os/
 ├── settings.fragment.json hooks/env/deny rules merged into ~/.claude/settings.json
 ├── memory/                lessons.md · audit/*.jsonl · state/ · projects/<id>.md · proposals/
 ├── scripts/               doctor.py · merge_settings.py
-├── tests/                 test_hooks.py (40 checks)
+├── tests/                 test_hooks.py (41 checks)
 ├── docs/                  ARCHITECTURE.md · PLUGINS.md · DECISIONS.md · RUNBOOK.md
 └── install.ps1            Windows installer (idempotent; -Uninstall to remove)
 ```

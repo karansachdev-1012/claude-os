@@ -41,7 +41,11 @@ def main() -> None:
             sys.exit(f"Refusing to touch {SETTINGS}: it is not valid JSON ({e}). Fix it first.")
         SETTINGS.with_name(f"settings.json.bak-{int(time.time())}").write_text(txt, encoding="utf-8")
 
-    added = json.loads(ADDED_DENY.read_text(encoding="utf-8")) if ADDED_DENY.exists() else []
+    try:
+        added = json.loads(ADDED_DENY.read_text(encoding="utf-8")) if ADDED_DENY.exists() else []
+    except ValueError as e:
+        sys.exit(f"Settings not changed: {ADDED_DENY} is not valid JSON ({e}). Fix it, or delete it and "
+                 "remove claude-os's deny rules from settings.json by hand.")
     hooks = current.setdefault("hooks", {})
     # strip previous claude-os entries
     for ev in list(hooks.keys()):

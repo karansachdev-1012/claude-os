@@ -137,8 +137,17 @@ with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(ROOT / "agents" / "verifier.md", cfg / "agents")
         (cfg / "agents" / "researcher.md").write_text("my own agent", encoding="utf-8")
         shutil.copy(ROOT / "rules" / "engineering.md", cfg / "rules" / "claude-os-engineering.md")
-        p = subprocess.run([powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "install.ps1"), "-Uninstall"],
-                           env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+        def uninstall() -> subprocess.CompletedProcess:
+            return subprocess.run([powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "install.ps1"), "-Uninstall"],
+                                  env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        record = cfg / "claude-os-added-deny.json"
+        record.write_text("not json", encoding="utf-8")
+        p = uninstall()
+        check("uninstall stops before removing anything if settings fail",
+              p.returncode == 1 and "Uninstalled" not in p.stdout and (cfg / "agents" / "verifier.md").exists(), p.stdout[-600:] + p.stderr[-600:])
+        record.unlink()
+        p = uninstall()
         left = sorted(f.name for d in ("agents", "rules") for f in (cfg / d).iterdir())
         check("uninstall removes copied files but keeps different ones", p.returncode == 0 and left == ["researcher.md"], f"{left} {p.stdout[-600:]}{p.stderr[-600:]}")
 
