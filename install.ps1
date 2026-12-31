@@ -78,24 +78,24 @@ if ($Uninstall) {
   exit 0
 }
 
-# ---------- 1. link rules / skills / agents ----------
+# ---------- 1. hooks + env + deny rules (first: a damaged file must stop the install before anything is linked) ----------
+Step "Wire hooks into settings.json"
+& python "$Root\scripts\merge_settings.py" $RootFwd
+if ($LASTEXITCODE -ne 0) { Fail "settings step failed, so nothing was installed. Fix the error above and re-run."; exit 1 }
+
+# ---------- 2. link rules / skills / agents ----------
 Step "Link skills, agents, rules into $ClaudeDir"
 Get-ChildItem "$Root\skills" -Directory | ForEach-Object { Link-Item $_.FullName "$ClaudeDir\skills\$($_.Name)" }
 Get-ChildItem "$Root\agents" -File     | ForEach-Object { Link-Item $_.FullName "$ClaudeDir\agents\$($_.Name)" }
 Get-ChildItem "$Root\rules"  -File     | ForEach-Object { Link-Item $_.FullName "$ClaudeDir\rules\claude-os-$($_.Name)" }
 
-# ---------- 2. user CLAUDE.md import ----------
+# ---------- 3. user CLAUDE.md import ----------
 Step "User-level CLAUDE.md"
 $md = "$ClaudeDir\CLAUDE.md"
 $importLine = "@$RootFwd/CLAUDE.md"
 if (-not (Test-Path $md)) { Set-Content $md "# Personal instructions`n`n$importLine`n"; Ok "created $md with import" }
 elseif ((Get-Content $md -Raw) -notmatch [regex]::Escape($importLine)) { Add-Content $md "`n$importLine`n"; Ok "appended import to $md" }
 else { Ok "import already present" }
-
-# ---------- 3. hooks + env + deny rules ----------
-Step "Wire hooks into settings.json"
-& python "$Root\scripts\merge_settings.py" $RootFwd
-if ($LASTEXITCODE -ne 0) { Fail "settings merge failed"; exit 1 }
 
 # ---------- 4. memory scaffold ----------
 Step "Memory scaffold"

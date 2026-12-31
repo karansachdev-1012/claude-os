@@ -130,6 +130,18 @@ with tempfile.TemporaryDirectory() as tmp:
     merge()
     check("install adds deny rules", len(merge()) > len(mine))  # second run: a re-install must not lose the record
     check("uninstall removes only the deny rules it added", merge("--uninstall") == mine)
+    record = cfg / "claude-os-added-deny.json"
+    good, bad = settings.read_bytes(), []
+    for path, data in ((settings, b"\xff\xfe"), (settings, b"[]"), (record, b"\xff\xfe"), (record, b"5")):
+        path.write_bytes(data)
+        before = {f.name: f.read_bytes() for f in cfg.iterdir()}
+        for args in ([], ["--uninstall"]):
+            p = subprocess.run([PY, str(ROOT / "scripts" / "merge_settings.py"), ROOT.as_posix(), *args], env=env, capture_output=True, text=True)
+            if p.returncode != 1 or "Traceback" in p.stderr or before != {f.name: f.read_bytes() for f in cfg.iterdir()}:
+                bad.append((path.name, data, args, p.stderr[-200:]))
+        settings.write_bytes(good)
+        record.unlink(missing_ok=True)
+    check("damaged settings files give a clear error and change nothing", not bad, str(bad))
     powershell = shutil.which("powershell")
     if powershell:
         for d in ("agents", "rules"):
@@ -141,7 +153,6 @@ with tempfile.TemporaryDirectory() as tmp:
         def uninstall() -> subprocess.CompletedProcess:
             return subprocess.run([powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "install.ps1"), "-Uninstall"],
                                   env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        record = cfg / "claude-os-added-deny.json"
         record.write_text("not json", encoding="utf-8")
         p = uninstall()
         check("uninstall stops before removing anything if settings fail",

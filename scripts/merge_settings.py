@@ -28,24 +28,29 @@ def is_ours(entry: dict) -> bool:
         or any(s in json.dumps(entry) for s in ("audit_log.py", "prompt_router.py", "session_start.py", "stop_check.py"))
 
 
+def load(path: Path, default: dict | list, hint: str = "") -> dict | list:
+    """Parsed JSON, or default if the file is missing or empty. A damaged file ends the run."""
+    if not path.exists():
+        return default
+    try:
+        txt = path.read_text(encoding="utf-8")
+        data = json.loads(txt) if txt.strip() else default
+        if not isinstance(data, type(default)):
+            raise ValueError(f"expected a JSON {'object' if isinstance(default, dict) else 'list'}")
+    except ValueError as e:  # includes bad JSON and bad UTF-8
+        sys.exit(f"Settings not changed: cannot read {path} ({e}). Fix it first{hint}.")
+    return data
+
+
 def main() -> None:
     if not ROOT and not UNINSTALL:
         sys.exit("usage: merge_settings.py <root> [--uninstall]")
     CLAUDE_DIR.mkdir(parents=True, exist_ok=True)
-    current: dict = {}
+    current = load(SETTINGS, {})
+    added = load(ADDED_DENY, [], ", or delete it and remove claude-os's deny rules from settings.json by hand")
     if SETTINGS.exists():
-        txt = SETTINGS.read_text(encoding="utf-8")
-        try:
-            current = json.loads(txt) if txt.strip() else {}
-        except json.JSONDecodeError as e:
-            sys.exit(f"Refusing to touch {SETTINGS}: it is not valid JSON ({e}). Fix it first.")
-        SETTINGS.with_name(f"settings.json.bak-{int(time.time())}").write_text(txt, encoding="utf-8")
+        SETTINGS.with_name(f"settings.json.bak-{int(time.time())}").write_bytes(SETTINGS.read_bytes())
 
-    try:
-        added = json.loads(ADDED_DENY.read_text(encoding="utf-8")) if ADDED_DENY.exists() else []
-    except ValueError as e:
-        sys.exit(f"Settings not changed: {ADDED_DENY} is not valid JSON ({e}). Fix it, or delete it and "
-                 "remove claude-os's deny rules from settings.json by hand.")
     hooks = current.setdefault("hooks", {})
     # strip previous claude-os entries
     for ev in list(hooks.keys()):
