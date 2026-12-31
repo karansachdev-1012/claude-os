@@ -99,7 +99,8 @@ aliases. No `PowerShell(...)` deny rules were added, because one would switch th
 indirect forms such as `cmd /c rd /s /q` and `git push origin +main` got through.
 
 **Decision.** Newer delete, `iex` and `type` patterns only match where a command can start. Force-push
-flags must belong to the `git push` itself, and `env` after `venv`, `ls` or `cd` is a folder name. The
+flags must belong to the `git push` itself, and `env` after `venv`, `ls`, `cd`, `mkdir`, `grep` or `rg`
+is a folder name or search word. The
 older `rm -rf` and `Remove-Item -Recurse -Force` patterns still match anywhere, to stay strict.
 
 **Consequences.** It is still a pattern list, so unusual forms can get through. It is a safety net.
