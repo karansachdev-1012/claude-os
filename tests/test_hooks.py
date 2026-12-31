@@ -110,6 +110,10 @@ with tempfile.TemporaryDirectory() as tmp:
     (ROOT_TMP / "memory" / "proposals" / "done.applied.md").write_text("x", encoding="utf-8")
     rc, out, err = run("session_start.py", {"session_id": sid, "source": "startup", "cwd": "C:/nowhere"})
     check("session_start counts only unapplied proposals", "1 /evolve proposal(s)" in out and "done.applied" not in out, out)
+    (ROOT_TMP / "plugins.json").write_text('{"node_min": "20.0.0", "python_min": "3.10", "plugins": []}', encoding="utf-8")
+    # Empty PATH keeps the doctor from calling node/claude, so this stays fast.
+    rc, out, err = run("../scripts/doctor.py", {}, {"PATH": "", "CLAUDE_CONFIG_DIR": str(ROOT_TMP / "no-config")})
+    check("doctor lists only unapplied proposals", "proposals: waiting.md" in out and "done.applied" not in out, out + err)
 
     # --- router -----------------------------------------------------------------
     def lane(prompt):

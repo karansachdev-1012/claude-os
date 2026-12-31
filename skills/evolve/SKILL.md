@@ -13,7 +13,7 @@ Window: last $ARGUMENTS days (default 7).
    - `memory/audit/*.jsonl` in the window: count by tool, by lane (from router hints if
      logged), blocked actions by reason, sessions that ended with a Stop nag.
    - `memory/lessons.md`: lessons with `×3` or more.
-   - `memory/proposals/`: pending proposals and their age.
+   - `memory/proposals/`: pending proposals and their age (skip `*.applied.md`).
    - `python scripts/doctor.py --json`: installed plugins, versions, Node/Python versions.
    - run the official `claude-md-management` skill on `~/.claude/CLAUDE.md` and claude-os
      rules; include its findings as candidate proposals.

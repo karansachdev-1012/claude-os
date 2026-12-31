@@ -25,6 +25,7 @@ Context from the user (optional): $ARGUMENTS
    skill, a plugin to add or drop. Write the proposal to
    `memory/proposals/YYYY-MM-DD-<slug>.md` with: trigger · proposed change (exact text or
    diff) · expected effect · risk. The SessionStart hook will remind the user it is waiting.
+   Once one is approved and applied, rename it to `<name>.applied.md` to clear the reminder.
 6. Tell the user in 3 lines: lessons added, proposals written, nothing else.
 
 ## Rules

@@ -19,7 +19,7 @@ New Claude Code session → `/setup-doctor`.
 
 ## Weekly
 `/evolve` → read the table → say which proposals to apply → Claude applies through the ops
-lane and runs doctor before/after.
+lane, renames each one to `<name>.applied.md`, and runs doctor before/after.
 
 ## Add a project
 `/project-onboard <id> <absolute path>` — registers it, writes a 40-line project CLAUDE.md,
