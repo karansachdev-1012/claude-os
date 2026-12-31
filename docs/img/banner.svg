@@ -9,14 +9,14 @@
 <text x="42" y="268" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A9B1BC" text-anchor="start">5 hooks · 13 skills · 5 agents · 7 lanes</text>
 <rect x="424" y="36" width="496" height="248" rx="6" fill="#20242B" stroke="#4A515D" stroke-width="1.5"/>
 <text x="448" y="76" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#A9B1BC" text-anchor="start">you</text>
-<text x="536" y="76" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">optimize the silver merge job in databricks</text>
+<text x="536" y="76" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="14" font-weight="400" fill="#F3EEE4" text-anchor="start">optimize the silver merge job in databricks</text>
 <text x="448" y="116" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F2A541" text-anchor="start">router</text>
 <text x="536" y="116" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">suggested lane: data</text>
 <text x="448" y="156" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#A9B1BC" text-anchor="start">claude</text>
 <text x="536" y="156" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">rm -rf build</text>
 <text x="448" y="196" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#EE7267" text-anchor="start">guard</text>
 <text x="536" y="196" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#EE7267" text-anchor="start">BLOCKED by claude-os guard: 'rm -rf'</text>
-<text x="536" y="218" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#EE7267" text-anchor="start">is destructive. Ask the user explicitly.</text>
+<text x="536" y="218" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#EE7267" text-anchor="start">is destructive.</text>
 <text x="448" y="258" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#86C98A" text-anchor="start">verifier</text>
 <text x="536" y="258" font-family="Consolas, ui-monospace, Menlo, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#F3EEE4" text-anchor="start">ACCEPT, or REJECT with a fix list</text>
 </svg>

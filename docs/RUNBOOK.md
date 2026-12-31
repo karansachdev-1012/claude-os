@@ -16,6 +16,7 @@ New Claude Code session → `/setup-doctor`.
    `python tests\test_hooks.py`.
 4. Need a destructive command once (you have decided): start that session with
    `$env:CLAUDE_OS_ALLOW_DESTRUCTIVE=1; claude` — it is logged.
+   Credential and production-host checks still apply.
 
 ## Weekly
 `/evolve` → read the table → say which proposals to apply → Claude applies through the ops

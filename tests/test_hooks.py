@@ -59,6 +59,11 @@ with tempfile.TemporaryDirectory() as tmp:
     check("guard allows force-with-lease", rc == 0, err)
     rc, out, err = run("guard.py", {"session_id": sid, "tool_name": "Bash", "tool_input": {"command": "rm -rf build/"}}, {"CLAUDE_OS_ALLOW_DESTRUCTIVE": "1"})
     check("guard override env allows", rc == 0, err)
+    still = ["spark-sql -e 'DROP TABLE gold.sales' --host https://adb-prod-123.azuredatabricks.net", "rm -rf build && env | sort",
+             "rm -rf build && cat ~/.claude.json", "rm -rf build && claude mcp list"]
+    passed = [c for c in still if run("guard.py", {"session_id": sid, "tool_name": "Bash", "tool_input": {"command": c}},
+                                      {"CLAUDE_OS_ALLOW_DESTRUCTIVE": "1"})[0] != 2]
+    check("guard override keeps production and credential checks", not passed, str(passed))
     rc, out, err = run("guard.py", {"session_id": sid, "tool_name": "Bash", "tool_input": {"command": "export AWS_SECRET_ACCESS_KEY=AKIAABCDEFGHIJKLMNOP"}})
     check("guard blocks AWS key in command", rc == 2, err)
     rc, out, err = run("guard.py", {"session_id": sid, "tool_name": "Write", "tool_input": {"file_path": "C:\\proj\\.env", "content": "X=1"}})
@@ -207,7 +212,10 @@ with tempfile.TemporaryDirectory() as tmp:
         check("uninstall stops before removing anything if settings fail",
               p.returncode == 1 and "Uninstalled" not in p.stdout and (cfg / "agents" / "verifier.md").exists(), p.stdout[-600:] + p.stderr[-600:])
         record.unlink()
+        (cfg / "CLAUDE.md").write_text(f"# Mine\n\n@{ROOT.as_posix()}/CLAUDE.md\nI like claude-os\n", encoding="utf-8")
         p = uninstall()
+        mine = (cfg / "CLAUDE.md").read_text(encoding="utf-8").split("\n")
+        check("uninstall removes only its own CLAUDE.md line", [s for s in mine if s.strip()] == ["# Mine", "I like claude-os"], str(mine))
         left = sorted(f.name for d in ("agents", "rules") for f in (cfg / d).iterdir())
         check("uninstall removes copied files but keeps different ones", p.returncode == 0 and left == ["researcher.md"], f"{left} {p.stdout[-600:]}{p.stderr[-600:]}")
 

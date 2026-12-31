@@ -112,7 +112,7 @@ def check_shell(cmd: str, sid: str) -> None:
         if rx.search(cmd):
             if os.environ.get(OVERRIDE_ENV) == "1":
                 audit({"ts": now_iso(), "hook": "guard", "allowed_override": label, "cmd": cmd[:300], "session": sid})
-                return
+                break  # the credential and production checks below still apply
             audit({"ts": now_iso(), "hook": "guard", "blocked": label, "cmd": cmd[:300], "session": sid})
             block(f"BLOCKED by claude-os guard: '{label}' is destructive. Ask the user explicitly. "
                   f"If they confirm in this session, re-run Claude Code with {OVERRIDE_ENV}=1, "

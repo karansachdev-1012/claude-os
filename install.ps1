@@ -73,7 +73,7 @@ if ($Uninstall) {
   Get-ChildItem "$Root\agents" -File | ForEach-Object { Unlink-Item "$ClaudeDir\agents\$($_.Name)" $_.FullName }
   Get-ChildItem "$Root\rules" -File | ForEach-Object { Unlink-Item "$ClaudeDir\rules\claude-os-$($_.Name)" $_.FullName }
   $md = "$ClaudeDir\CLAUDE.md"
-  if (Test-Path $md) { (Get-Content $md) | Where-Object { $_ -notmatch 'claude-os' } | Set-Content $md; Ok "removed claude-os import from $md" }
+  if (Test-Path $md) { (Get-Content $md) | Where-Object { $_.Trim() -ne "@$RootFwd/CLAUDE.md" } | Set-Content $md; Ok "removed claude-os import from $md" }
   Write-Host "`nUninstalled. Plugins were left installed; remove with: claude plugin uninstall <name>" -ForegroundColor Cyan
   exit 0
 }

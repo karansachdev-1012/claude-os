@@ -10,7 +10,7 @@ risky commands before they run, checks the result, and remembers what went wrong
 
 <img src="docs/img/flow.svg" width="100%" alt="One request from start to finish. A session loads past lessons, you ask, and the router suggests a lane. Every command and edit is checked by the guard, run, and logged. A verifier agent checks the result and can send it back. A stop check asks once for updated docs, then you get the result.">
 
-Two kinds of parts do this work, and the difference matters:
+Quick questions skip the verifier. Two kinds of parts do this work, and the difference matters:
 
 - **Hooks run every time.** They are small Python scripts that Claude Code starts by itself, so
   Claude can't forget them. They have an amber outline in the picture.
@@ -23,7 +23,7 @@ Two kinds of parts do this work, and the difference matters:
 | `prompt_router` | you send a message | matches keywords and suggests a lane; Claude can override it |
 | `guard` | before a command or file edit | allows it, or blocks it and tells Claude why |
 | `audit_log` | after a command, edit or skill | adds a line to `memory/audit/` |
-| `stop_check` | Claude is about to finish | if code changed but no docs did, sends Claude back once |
+| `stop_check` | Claude is about to finish | if code was edited but no docs were, sends Claude back, once per session |
 
 ## The 7 lanes
 
@@ -83,15 +83,20 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 Then open a **new** Claude Code session and run `/setup-doctor`. It lists anything missing.
 
-The installer links the skills, agents and rules into `~/.claude`, adds the hooks to your
-`settings.json` (it saves a backup first), and installs the plugins listed in `plugins.json`.
+The installer:
+
+- links the skills, agents and rules into `~/.claude`
+- adds one line to your `~/.claude/CLAUDE.md` that loads these rules in every session
+- adds the hooks, one environment variable and six deny rules to your `settings.json`, after saving a backup
+- installs the plugins listed in `plugins.json`
+
 To skip the plugins, use `.\install.ps1 -SkipPlugins`. It's safe to run again.
 
 <details>
 <summary><b>Uninstall</b></summary>
 
-`.\install.ps1 -Uninstall` removes the links, the hooks and the deny rules it added. Plugins stay
-until you run `claude plugin uninstall <name>`. Your own rules, and any file that differs from the
+`.\install.ps1 -Uninstall` removes the links, the settings and the `CLAUDE.md` line it added.
+Plugins stay until you run `claude plugin uninstall <name>`. Your own rules, and any file that differs from the
 claude-os version, are left in place.
 
 </details>
@@ -140,7 +145,7 @@ claude-os/
 ├── settings.fragment.json hooks, env and deny rules merged into ~/.claude/settings.json
 ├── memory/                lessons.md · audit/*.jsonl · state/ · projects/<id>.md · proposals/
 ├── scripts/               doctor.py · merge_settings.py
-├── tests/                 test_hooks.py (47 checks)
+├── tests/                 test_hooks.py (49 checks)
 ├── docs/                  ARCHITECTURE.md · PLUGINS.md · DECISIONS.md · RUNBOOK.md · img/
 └── install.ps1            Windows installer
 ```
