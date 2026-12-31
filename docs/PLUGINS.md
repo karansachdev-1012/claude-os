@@ -27,7 +27,7 @@ against each repo's README or the official marketplace on 2026-12-30 unless mark
 | **hallmark** | marketing/landing pages from 50 themes, real-browser lint | `claude plugin marketplace add nutlope/hallmark` then `claude plugin install hallmark@hallmark` | `/hallmark redesign <path>` |
 | **unslop** | rescue an existing AI-looking screen | `claude plugin install unslop --marketplace heydamir/unslop` | run after a low `impeccable critique` score |
 | **ui-ux-pro-max** | design system: palettes, fonts, DTCG tokens | `claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` then `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill` | "generate a design system for X" |
-| **diagram-design** | 45 diagram types, offline HTML+SVG | `claude plugin marketplace add cathrynlavery/diagram-design` then `claude plugin install diagram-design@diagram-design` | "draw the architecture" |
+| **diagram-design** | 54 diagram types, offline HTML+SVG | `claude plugin marketplace add cathrynlavery/diagram-design` then `claude plugin install diagram-design@diagram-design` | "draw the architecture" |
 | **antialgorithm** | anti-default scripts for creative work | `claude plugin install antialgorithm --marketplace mankidev/antialgorithm` | used by `creative-divergence` |
 
 Per-project libraries (installed by `web-stack` when the stack fits, never globally):

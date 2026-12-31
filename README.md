@@ -4,7 +4,31 @@
 You ask for something in plain words. It suggests a way of working for that kind of task, stops
 risky commands before they run, checks the result, and remembers what went wrong for next time.
 
-[How it works](#how-it-works) · [Lanes](#the-7-lanes) · [What gets blocked](#what-gets-blocked) · [How it learns](#how-it-learns) · [Install](#install) · [Daily use](#daily-use) · [What's inside](#whats-inside)
+[What you can make](#what-you-can-make) · [How it works](#how-it-works) · [Lanes](#the-7-lanes) · [What gets blocked](#what-gets-blocked) · [How it learns](#how-it-learns) · [Install](#install) · [Daily use](#daily-use) · [What's inside](#whats-inside)
+
+## What you can make
+
+<img src="docs/img/make.svg" width="100%" alt="Eight things you can make: short videos, landing pages, app screens, dashboards, presentations, diagrams, data pipelines and research briefs.">
+
+| Make | Ask for it like this | Tools it uses |
+|---|---|---|
+| **Short videos** | "make a cartoon short about who invented the zipper" | [shorts-studio](https://github.com/fahniazz/shorts-studio-skills): 3D cartoons, Minecraft stories, captions |
+| **Landing pages** | "build a landing page for my bakery" | [hallmark](https://github.com/nutlope/hallmark) |
+| **App screens** | "build a react app to track my plants" | [frontend-design](https://github.com/anthropics/claude-plugins-official), [impeccable](https://github.com/pbakaus/impeccable), and our `web-stack` skill |
+| **Dashboards** | "design a sales dashboard with charts" | the app tools above, plus [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) for colours, fonts and chart choices |
+| **Presentations** | "make a slide deck about our Q3 results" | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): slides that open in a browser, not PowerPoint files |
+| **Diagrams** | "draw a diagram of how login works" | [diagram-design](https://github.com/cathrynlavery/diagram-design): 54 diagram types |
+| **Data pipelines** | "build a pipeline that loads orders into databricks" | our `databricks-lakehouse` and `spark-tune-loop` skills, and the `data-architect` agent |
+| **Document search** | "make these PDFs searchable" | our `unstructured-data` skill |
+| **Research briefs** | "compare the latest note-taking apps and cite your sources" | [last30days](https://github.com/mvanhorn/last30days-skill) and our `researcher` agent |
+
+It can also rescue a screen that looks AI-made ([unslop](https://github.com/heydamir/unslop)) and make
+writing sound like a person ([humanizer](https://github.com/blader/humanizer)).
+
+Many of these tools are open-source projects by other people, and they deserve the credit. claude-os
+installs them, suggests which to use, and adds the safety checks and reviews around them. Videos are
+made on your own computer and also need [ffmpeg](https://ffmpeg.org). The full list is in
+[docs/PLUGINS.md](docs/PLUGINS.md).
 
 ## How it works
 

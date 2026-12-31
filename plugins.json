@@ -42,7 +42,7 @@
     },
     {
       "id": "diagram-design",
-      "role": "45 diagram types as self-contained HTML+SVG; redraws Mermaid/draw.io",
+      "role": "54 diagram types as self-contained HTML+SVG; redraws Mermaid/draw.io",
       "install": "claude plugin install diagram-design@diagram-design",
       "pre": "claude plugin marketplace add cathrynlavery/diagram-design",
       "repo": "https://github.com/cathrynlavery/diagram-design",
