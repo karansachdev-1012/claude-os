@@ -30,11 +30,12 @@ PROTECTED_FILES = re.compile(
     r"(^|[\\/])(\.env(?!\.(example|sample|template)$)(\.[^\\/]*)?|.*\.pem|.*\.key|id_rsa.*|.*credentials.*\.json|secrets?\.ya?ml)$", re.I)
 
 # Where a command can start, so a word inside an option (--rm) or a message does not count.
+# Each newline is a start, so the space after one stops at the next; \s* there rescans blank lines.
 CMD = (r"(?:^|[;&|({\n]|\s-c\w*\s+[\"']?|\bcmd(?:\.exe)?\s+//?c\s+[\"']?"
        r"|\b(?:powershell|pwsh)(?:\.exe)?\s+(?:-\w+\s+){0,10}[\"']?|\bssh\s+\S+\s+[\"']?"
        r"|\b(?:docker|podman|kubectl)\s+exec\s+(?:-\S+\s+){0,10}\S+\s+(?:--\s+)?"
        r"|\bxargs(?:\s+-\S+(?:\s+(?:\d+|\{\}|%))?){0,10}\s+|\bsudo(?:\s+-\S+(?:\s+\w+)?){0,5}\s+"
-       r"|\b(?:time|nohup|command|wsl|exec|then|do|else|git)\s+|\b[A-Za-z_]\w{0,50}=\S{0,200}\s+)\s*(?:/[^\s;|&]{0,100}/)?")
+       r"|\b(?:time|nohup|command|wsl|exec|then|do|else|git)\s+|\b[A-Za-z_]\w{0,50}=\S{0,200}\s+)[^\S\n]*(?:/[^\s;|&]{0,100}/)?")
 # The rest of that command. A backtick continues a PowerShell line; the limit keeps long input fast.
 ARGS = r"(?:[^|;&\n]|`\r?\n){0,500}?"
 GIT = r"\bgit(?:\s+-[cC]\s+(?:\"[^\"]*\"|'[^']*'|[^\s\"']\S*))*\s+"
