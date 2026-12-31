@@ -1,0 +1,222 @@
+{
+  "_comment": "Everything claude-os installs. 'install' is the shell command install.ps1 runs. 'name_confidence' says whether the plugin name was confirmed from the repo README in this build (high) or inferred from the repo name (medium) \u2014 the installer prints the fallback if a medium one fails.",
+  "node_min": "20.0.0",
+  "python_min": "3.10",
+  "plugins": [
+    {
+      "id": "superpowers",
+      "role": "backbone workflow: brainstorm \u2192 plan \u2192 worktree \u2192 TDD \u2192 review \u2192 finish",
+      "install": "claude plugin install superpowers@claude-plugins-official",
+      "repo": "https://github.com/obra/superpowers",
+      "name_confidence": "high"
+    },
+    {
+      "id": "egm",
+      "role": "design + cold-context review gate before building; drift reports",
+      "install": "claude plugin install egm --marketplace google/elephant-goldfish-model",
+      "repo": "https://github.com/google/elephant-goldfish-model",
+      "name_confidence": "high"
+    },
+    {
+      "id": "ponytail",
+      "role": "write less code; the ladder before any edit; /ponytail-review, /ponytail-audit",
+      "install": "claude plugin install ponytail --marketplace DietrichGebert/ponytail",
+      "repo": "https://github.com/DietrichGebert/ponytail",
+      "name_confidence": "high"
+    },
+    {
+      "id": "impeccable",
+      "role": "primary design skill: steer/review/finish UI; 63-rule slop detector",
+      "install": "claude plugin install impeccable --marketplace pbakaus/impeccable",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "name_confidence": "medium",
+      "fallback": "npx impeccable install  (run in the project root; then /impeccable init)"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "role": "design systems, palettes, font pairings, DTCG tokens",
+      "install": "claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill",
+      "pre": "claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "name_confidence": "high"
+    },
+    {
+      "id": "diagram-design",
+      "role": "45 diagram types as self-contained HTML+SVG; redraws Mermaid/draw.io",
+      "install": "claude plugin install diagram-design@diagram-design",
+      "pre": "claude plugin marketplace add cathrynlavery/diagram-design",
+      "repo": "https://github.com/cathrynlavery/diagram-design",
+      "name_confidence": "high"
+    },
+    {
+      "id": "humanizer",
+      "role": "removes AI-writing patterns from prose the user will send",
+      "install": "claude plugin install humanizer@humanizer",
+      "pre": "claude plugin marketplace add blader/humanizer",
+      "repo": "https://github.com/blader/humanizer",
+      "name_confidence": "high",
+      "requires": "Claude Code >= 2.1.142"
+    },
+    {
+      "id": "last30days",
+      "role": "recent-30-days research across Reddit/HN/GitHub/YouTube and more; zero keys needed for core sources",
+      "install": "claude plugin install last30days",
+      "pre": "claude plugin marketplace add mvanhorn/last30days-skill",
+      "repo": "https://github.com/mvanhorn/last30days-skill",
+      "name_confidence": "high"
+    },
+    {
+      "id": "antialgorithm",
+      "role": "creative anti-default scripts (seed/moves/rough/check); complements creative-divergence",
+      "install": "claude plugin install antialgorithm --marketplace mankidev/antialgorithm",
+      "repo": "https://github.com/mankidev/antialgorithm",
+      "name_confidence": "high",
+      "optional_deps": "python: numpy pillow cairosvg (only for check.py)"
+    },
+    {
+      "id": "scrapling",
+      "role": "web scraping for data ingestion; MCP server + agent skill",
+      "install": "scrapling install",
+      "repo": "https://github.com/D4Vinci/Scrapling",
+      "name_confidence": "high",
+      "kind": "pip",
+      "note": "Python 3.10+. On Windows Store Python the Scripts folder is often not on PATH; installer adds it for the session. Add its MCP server to a project only when needed.",
+      "pre": "pip install \"scrapling[fetchers,ai]\" --quiet"
+    },
+    {
+      "id": "shorts-studio",
+      "role": "local vertical-video skills (Remotion + three.js), captions, 3D cartoon shorts",
+      "install": "node \"$env:TEMP\\shorts-studio\\install.mjs\" claude",
+      "repo": "https://github.com/fahniazz/shorts-studio-skills",
+      "name_confidence": "high",
+      "kind": "script",
+      "note": "Needs Node 20+, ffmpeg, Python 3. Installer stops if a target skill folder exists.",
+      "pre": "git clone https://github.com/fahniazz/shorts-studio-skills \"$env:TEMP\\shorts-studio\""
+    },
+    {
+      "id": "hallmark",
+      "role": "marketing/landing pages from 50 themes with real-browser lint; NOT for app UI (that is impeccable)",
+      "pre": "claude plugin marketplace add nutlope/hallmark",
+      "install": "claude plugin install hallmark@hallmark",
+      "repo": "https://github.com/nutlope/hallmark",
+      "name_confidence": "high",
+      "optional_deps": "npm i -g puppeteer-core + Chrome for browser checks"
+    },
+    {
+      "id": "unslop",
+      "role": "rescue an existing screen that looks AI-generated; run after impeccable critique scores low",
+      "install": "claude plugin install unslop --marketplace heydamir/unslop",
+      "repo": "https://github.com/heydamir/unslop",
+      "name_confidence": "high"
+    },
+    {
+      "id": "claude-code-setup",
+      "role": "official: scans a repo and recommends hooks/skills/MCP/subagents; used by /project-onboard",
+      "install": "claude plugin install claude-code-setup@claude-plugins-official",
+      "repo": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
+      "name_confidence": "high"
+    },
+    {
+      "id": "claude-md-management",
+      "role": "official: keeps CLAUDE.md files current; used by /evolve",
+      "install": "claude plugin install claude-md-management@claude-plugins-official",
+      "repo": "https://github.com/anthropics/claude-plugins-official",
+      "name_confidence": "high"
+    },
+    {
+      "id": "github",
+      "role": "official GitHub MCP: issues, PRs, code search (human checkpoint before filing anything)",
+      "install": "claude plugin install github@claude-plugins-official",
+      "repo": "https://github.com/anthropics/claude-plugins-official",
+      "name_confidence": "high"
+    },
+    {
+      "id": "frontend-design",
+      "role": "official: distinctive UI generation; pairs with impeccable for new app screens",
+      "install": "claude plugin install frontend-design@claude-plugins-official",
+      "repo": "https://github.com/anthropics/claude-plugins-official",
+      "name_confidence": "high"
+    },
+    {
+      "id": "skill-creator",
+      "role": "official: build/measure new skills when /evolve proposes one",
+      "install": "claude plugin install skill-creator@claude-plugins-official",
+      "repo": "https://github.com/anthropics/claude-plugins-official",
+      "name_confidence": "high"
+    },
+    {
+      "id": "mattpocock-skills",
+      "role": "Grill Me (interrogates a plan before code) and small engineering habits; run /setup-matt-pocock-skills once per repo",
+      "install": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "repo": "https://github.com/mattpocock/skills",
+      "name_confidence": "high"
+    },
+    {
+      "id": "claude-mem",
+      "role": "searchable local memory of what happened in past sessions (SQLite); disable per project for client work",
+      "install": "claude plugin install claude-mem --marketplace thedotmack/claude-mem",
+      "repo": "https://github.com/thedotmack/claude-mem",
+      "name_confidence": "medium",
+      "fallback": "see repo README install section"
+    },
+    {
+      "id": "context7",
+      "role": "ANTI-HALLUCINATION: live, version-specific library docs via MCP; Truth Protocol requires it before writing code against any library",
+      "install": "claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp --api-key $env:CONTEXT7_API_KEY",
+      "repo": "https://github.com/upstash/context7",
+      "name_confidence": "high",
+      "kind": "mcp",
+      "note": "Free API key from context7.com; set CONTEXT7_API_KEY in your user environment first."
+    }
+  ],
+  "deliberately_skipped": {
+    "agent-reach": "copies Chrome logins into its own browser and installs via agent-run remote script; security cost too high",
+    "crewAI": "second orchestration framework; Claude Code subagents already cover it",
+    "onyx": "full RAG platform; more than a personal setup needs; revisit for a team chat UI",
+    "rea": "reverse engineering; out of scope"
+  },
+  "per_project_libraries": {
+    "_comment": "Not installed globally. /project-onboard offers them when the stack matches.",
+    "astryx": {
+      "when": "React 19 project that wants a complete accessible design system (150+ components, themes, dark mode)",
+      "install": "npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex; npm install -D @astryxdesign/cli; npx @astryxdesign/cli init",
+      "repo": "https://github.com/meta/astryx",
+      "note": "init writes an Astryx guide into CLAUDE.md so the agent builds with it"
+    },
+    "hairline": {
+      "when": "hero/landing visuals that want pointer-reactive isometric line figures",
+      "install": "npm i @lucasmarkes/hairline  (or npx shadcn@latest add https://hairline.lucasmarkes.com/r/hairline.json)",
+      "repo": "https://github.com/lucasmarkes/hairline"
+    },
+    "scrapling": {
+      "when": "a project must scrape JS-heavy or protected pages",
+      "install": "pip install \"scrapling[fetchers,ai]\"; scrapling install; add its MCP to the project's .mcp.json",
+      "repo": "https://github.com/D4Vinci/Scrapling"
+    },
+    "databricks-managed-mcp": {
+      "when": "a Databricks workspace allows it; lets the data lane read real catalogs/schemas instead of guessing",
+      "install": "follow https://learn.microsoft.com/azure/databricks/agents/mcp-tools/connect-clients (OAuth; claude mcp add-json ...). Never point it at a prod workspace without an explicit OK.",
+      "note": "guard hook still blocks prod hosts"
+    },
+    "shadcn": {
+      "when": "React/Next app UI",
+      "install": "npx shadcn@latest init ; npx shadcn@latest add <component>",
+      "note": "Context7 provides current shadcn docs; no third-party account needed"
+    }
+  },
+  "reference_only": {
+    "autoresearch": {
+      "repo": "https://github.com/karpathy/autoresearch",
+      "why": "needs an H100; its loop is implemented as skills/experiment-loop and skills/spark-tune-loop"
+    },
+    "claude-cookbooks": {
+      "repo": "https://github.com/anthropics/claude-cookbooks",
+      "why": "recipes for agents/tool-use/RAG; read when building with the API"
+    }
+  },
+  "watch_list": {
+    "scrolltide-ai-studio": "4 stars, template-licence limits; /evolve re-checks quarterly",
+    "visualize": "0 stars, Node 24 + 90MB TTS; /evolve re-checks quarterly",
+    "21st-dev/skill": "Snyk 2026-12-30: 21st-registry/design-sync/video HIGH (API key on command line, external service); 21st MEDIUM (reads comments from public share links, writes MCP config). Revisit if a 21st account is wanted; install only `21st`, key via env var."
+  }
+}

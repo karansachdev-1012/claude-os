@@ -1,0 +1,17 @@
+{
+  "_comment": "Registry the router and session hook read. Add yours here or with /project-onboard. Keep JSON valid.",
+  "projects": [
+    {
+      "id": "example-app",
+      "name": "Example App",
+      "path": "UNSET",
+      "stack": [
+        "python",
+        "sqlite"
+      ],
+      "lane": "build",
+      "local_only": true,
+      "notes": "Example entry; replace it. Optional flags: local_only (no external services), client (client work)."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+# Decisions
+
+## 2026-12-30 — Initial build from 27 reviewed repos
+
+**Context.** About 30 Claude plugins/skills/frameworks were compared to build
+one setup that is efficient, improves over time, routes tasks itself, and does not
+hallucinate. Each repo's README was fetched and read on 2026-12-30.
+
+**Decisions.**
+1. One repo (`claude-os`) linked into `~/.claude`, not a pile of individually installed
+   plugins. Reason: one place to version, test, and uninstall; context cost stays visible.
+2. Superpowers is the workflow backbone (official marketplace, largest adoption, full
+   lifecycle). EGM in front as the design gate (its fresh-context reviewer matches the
+   verifier rule used here). Ponytail as the per-edit governor.
+3. Impeccable is the only design skill. Hallmark lists Impeccable as its inspiration;
+   unslop and ui-ux-pro-max overlap. ui-ux-pro-max kept only for tokens/palettes.
+4. Agent-reach rejected on security grounds: copies Chrome logins into its own browser;
+   installs by having the agent execute a remote markdown file.
+5. crewAI and Onyx rejected as duplicate orchestration / duplicate RAG platforms.
+6. autoresearch's loop pattern reused as `spark-tune-loop`; the repo itself needs an H100.
+7. Anti-hallucination made structural: Truth Protocol in CLAUDE.md + `truth-check` skill +
+   verifier agent that never sees reasoning + evidence tags on claims.
+8. Self-improvement made proposal-driven: `/retro` per session, `/evolve` weekly, proposals
+   in `memory/proposals/`, nothing applied without the user's OK.
+9. Hooks in Python (stdlib) rather than bash so they run identically on Windows, WSL and
+   the cloud workspace; fail-open on their own errors, logged.
+10. Plugin names with *medium* confidence (impeccable, 21st) carry a printed fallback in
+    the installer rather than a guessed command.
+
+**Alternatives rejected.** Installing everything that was open (contradictory style
+guides, large per-turn context); a single mega-CLAUDE.md with no hooks (advice only, no
+enforcement); auto-applying `/evolve` proposals (unsafe drift).
+
+**Consequences.** 22 plugin entries + 13 skills + 5 agents + 5 hooks. Expect the first week to
+produce several `/retro` lessons as the lane keywords get tuned.
+
+## Open items
+- Confirm impeccable and 21st plugin names on first install; update `plugins.json` to
+  `high` once seen in `claude plugin list`.
+- claude.ai account plugins to turn off (see docs/PLUGINS.md).
+
+## 2026-12-30 (later) — Widen the toolset; one job per tool
+
+**Context.** The "overlap" skips were too strict for web apps, websites and media,
+where hairline, astryx, unslop, hallmark and autoresearch are all useful. Separately, a wider
+search found tools that serve the no-hallucination goal better than anything open.
+
+**Decisions.**
+1. Overlap is resolved by **assigning jobs**, not by dropping tools: frontend-design
+   generates app UI → impeccable critiques/polishes it → hallmark owns marketing pages →
+   unslop rescues existing screens → astryx/hairline are per-project libraries chosen by the
+   new `web-stack` skill.
+2. autoresearch's loop generalised into `experiment-loop` (any measurable thing) with
+   `spark-tune-loop` as the Spark specialisation; repo kept as reference.
+3. Added from outside research: **Context7 MCP** (Truth Protocol now requires it before
+   library code), official **claude-code-setup**, **claude-md-management**, **github**,
+   **frontend-design**, **skill-creator**, **mattpocock-skills** (Grill Me), **claude-mem**
+   (off in `client: true` projects), **Databricks managed MCP** per workspace.
+4. Still out, for non-overlap reasons: agent-reach (credential copying), crewAI (second
+   orchestrator), onyx (duplicate RAG platform), rea (out of scope). scrolltide and
+   Visualize moved to a watch list that `/evolve` re-checks.
+
+**Consequences.** 22 plugin entries + 13 skills + 5 agents + 5 hooks. Per-turn context
+rises; `/evolve` must report unused plugins monthly and propose removals.

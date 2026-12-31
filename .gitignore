@@ -1,0 +1,9 @@
+memory/audit/
+memory/state/
+memory/proposals/*.applied.md
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+install-log.txt
