@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Bakery: how the week went (sample data)</title>
+<style>
+/* Sample dashboard made with claude-os. One file, no external requests. Every number is invented. */
+:root {
+  --tile: #dfe9ea;      /* glazed shop tile: page */
+  --paper: #fbfdfc;     /* panels */
+  --ink: #17333a;       /* text */
+  --soft: #4c666c;      /* secondary text */
+  --line: #b9cccf;
+  --crust: #b8641b;     /* sold */
+  --waste: #7f979c;     /* left over */
+  --jam: #a3214b;       /* the one thing to act on */
+  --body: "Candara", "Gill Sans", "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--tile); color: var(--ink); font: 17px/1.5 var(--body); font-variant-numeric: lining-nums; }
+main { max-width: 1160px; margin: 0 auto; padding: 32px 28px 48px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; margin-bottom: 24px; }
+h1 { font-size: 40px; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 21px; margin: 0 0 4px; }
+p { margin: 0; }
+.soft { color: var(--soft); }
+.sample { background: var(--ink); color: #fff; padding: 3px 12px; border-radius: 3px; font-size: 15px; display: inline-block; margin-top: 8px; }
+.weeks { display: flex; gap: 4px; }
+.weeks button { font: inherit; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); padding: 6px 16px; cursor: pointer; border-radius: 3px; }
+.weeks button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+button:focus-visible, .shelf g:focus-visible { outline: 3px solid var(--jam); outline-offset: 2px; }
+.panel { background: var(--paper); border-radius: 4px; padding: 22px 24px; }
+.top { display: grid; grid-template-columns: 1.9fr 1fr; gap: 16px; margin-bottom: 16px; }
+.bottom { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+.sum { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.sum strong { display: block; font-size: 46px; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+.sum div + div { border-top: 1px solid var(--line); padding-top: 16px; }
+.act { background: var(--jam); color: #fff; }
+.act h2 { font-size: 27px; line-height: 1.2; margin-bottom: 10px; }
+.act p + p { margin-top: 10px; }
+svg { display: block; width: 100%; height: auto; font-family: var(--body); }
+svg text { fill: var(--ink); font-size: 15px; }
+svg .s { fill: var(--soft); font-size: 14px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 6px; color: var(--soft); font-size: 15px; }
+.key i { display: inline-block; width: 13px; height: 13px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
+.tip { min-height: 26px; margin-top: 6px; }
+@media (max-width: 860px) { .top, .bottom { grid-template-columns: 1fr; } h1 { font-size: 32px; } main { padding: 22px 16px 36px; } svg text, svg .s { font-size: 21px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Corner Bakery, week by week</h1>
+      <p class="soft">What sold, what was left, and what to bake less of.</p>
+      <span class="sample">Sample data, not a real shop</span>
+    </div>
+    <div class="weeks" role="group" aria-label="Choose a week">
+      <button type="button" data-week="0" aria-pressed="false">Last week</button>
+      <button type="button" data-week="1" aria-pressed="true">This week</button>
+    </div>
+  </header>
+
+  <section class="top">
+    <div class="panel">
+      <h2>Bakes each day</h2>
+      <p class="key"><span><i style="background:var(--crust)"></i>Sold</span><span><i style="background:var(--waste)"></i>Left over</span></p>
+      <svg id="days" class="shelf" viewBox="0 0 700 300" role="group" aria-label="Bakes sold and left over, Monday to Sunday"></svg>
+      <p id="tip" class="tip soft" aria-live="polite">Point at a day, or tab to it, for its numbers.</p>
+    </div>
+    <div class="panel sum">
+      <div><span>Sales</span><strong id="sales"></strong><span class="soft" id="salesNote"></span></div>
+      <div><span>Left over</span><strong id="left"></strong><span class="soft" id="leftNote"></span></div>
+      <div><span>Busiest hour</span><strong id="hour"></strong><span class="soft" id="hourNote"></span></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel act">
+      <h2 id="actTitle"></h2>
+      <p id="actBody"></p>
+      <p id="actSave"></p>
+    </div>
+    <div class="panel">
+      <h2>Which bakes were left on the shelf</h2>
+      <p class="soft">Share of each bake that didn't sell</p>
+      <svg id="items" viewBox="0 0 620 236" role="img"></svg>
+    </div>
+  </section>
+</main>
+
+<script>
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEKS = [
+  { items: [["Sourdough", 4.8, [38, 41, 40, 44, 58, 81, 62], [44, 46, 46, 48, 62, 86, 70]],
+            ["Croissant", 2.6, [52, 55, 51, 58, 74, 118, 104], [60, 62, 60, 64, 80, 124, 112]],
+            ["Cinnamon bun", 3.1, [30, 28, 33, 31, 44, 72, 61], [36, 36, 38, 38, 50, 78, 68]],
+            ["Rye loaf", 5.2, [14, 12, 13, 12, 16, 22, 18], [22, 22, 22, 22, 24, 30, 26]]], hour: ["8 am", "61 customers on Saturday"] },
+  { items: [["Sourdough", 4.8, [41, 43, 42, 49, 63, 88, 66], [46, 46, 46, 52, 66, 90, 72]],
+            ["Croissant", 2.6, [55, 57, 56, 61, 82, 127, 109], [60, 62, 60, 66, 86, 130, 116]],
+            ["Cinnamon bun", 3.1, [32, 31, 35, 36, 49, 79, 64], [36, 36, 38, 40, 52, 82, 70]],
+            ["Rye loaf", 5.2, [11, 10, 12, 11, 14, 19, 15], [22, 22, 22, 22, 24, 30, 26]]], hour: ["9 am", "68 customers on Saturday"] },
+];
+const PLURAL = { "Rye loaf": "rye loaves", "Croissant": "croissants", "Cinnamon bun": "cinnamon buns", "Sourdough": "sourdough loaves" };
+const $ = (id) => document.getElementById(id);
+const add = (a) => a.reduce((x, y) => x + y, 0);
+const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const pct = (n) => Math.round(n * 100) + "%";
+const totals = (w) => ({
+  sales: add(w.items.map(([, price, sold]) => price * add(sold))),
+  sold: add(w.items.map(([, , sold]) => add(sold))),
+  baked: add(w.items.map(([, , , baked]) => add(baked))),
+});
+const waste = ([, , sold, baked]) => 1 - add(sold) / add(baked);
+
+function show(i) {
+  const w = WEEKS[i], t = totals(w), prev = i ? totals(WEEKS[i - 1]) : null;
+  document.querySelectorAll(".weeks button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.week === i)));
+
+  $("sales").textContent = money(t.sales);
+  $("salesNote").textContent = prev ? `${money(Math.abs(t.sales - prev.sales))} ${t.sales >= prev.sales ? "more" : "less"} than last week` : "first week in this sample";
+  $("left").textContent = `${t.baked - t.sold} bakes`;
+  $("leftNote").textContent = `${pct(1 - t.sold / t.baked)} of everything baked`;
+  $("hour").textContent = w.hour[0];
+  $("hourNote").textContent = w.hour[1];
+
+  const max = 330, y = (n) => 252 - (n / max) * 222, step = 94;
+  $("days").innerHTML = [100, 200, 300].map((n) => `<path d="M40 ${y(n)}H700" stroke="var(--line)"/><text class="s" x="32" y="${y(n) + 5}" text-anchor="end">${n}</text>`).join("") +
+    DAYS.map((d, k) => {
+      const sold = add(w.items.map((it) => it[2][k])), baked = add(w.items.map((it) => it[3][k])), x = 54 + k * step;
+      return `<g tabindex="0" role="img" aria-label="${d}: ${sold} sold, ${baked - sold} left over" data-tip="${d}: ${sold} sold, ${baked - sold} left over">
+        <rect x="${x - 10}" y="20" width="${step - 6}" height="262" fill="transparent"/>
+        <path d="M${x} 252V${y(baked) + 14}q0-14 14-14h40q14 0 14 14V252Z" fill="var(--waste)"/>
+        <rect x="${x}" y="${y(sold)}" width="68" height="${252 - y(sold)}" fill="var(--crust)"/>
+        <text x="${x + 34}" y="276" text-anchor="middle">${d}</text></g>`;
+    }).join("") + `<path d="M40 252H700" stroke="var(--ink)" stroke-width="3"/>`;
+  $("days").querySelectorAll("g").forEach((g) => ["pointerenter", "focus"].forEach((e) => g.addEventListener(e, () => { $("tip").textContent = g.dataset.tip; })));
+
+  const rows = [...w.items].sort((a, b) => waste(b) - waste(a)), worst = rows[0];
+  $("items").innerHTML = rows.map((it, k) => {
+    const y0 = 14 + k * 56, len = waste(it) * 780;
+    return `<text x="0" y="${y0 + 22}">${it[0]}</text><rect x="150" y="${y0}" width="${len}" height="34" rx="3" fill="${k ? "var(--waste)" : "var(--jam)"}"/><text x="${160 + len}" y="${y0 + 22}">${pct(waste(it))}</text>`;
+  }).join("");
+  $("items").setAttribute("aria-label", rows.map((it) => `${it[0]} ${pct(waste(it))} left over`).join(", "));
+
+  const left = add(worst[3]) - add(worst[2]), cut = Math.floor(Math.min(...worst[3].map((b, k) => b - worst[2][k])));
+  $("actTitle").textContent = `Bake ${cut} fewer ${PLURAL[worst[0]]} each day`;
+  $("actBody").textContent = `${left} of ${add(worst[3])} didn't sell. Even on its best day, ${cut} were left on the shelf.`;
+  $("actSave").textContent = `That's ${cut * 7} fewer to throw away in a week, and nobody would have gone without.`;
+}
+document.querySelectorAll(".weeks button").forEach((b) => b.addEventListener("click", () => show(+b.dataset.week)));
+show(1);
+</script>
+</body>
+</html>

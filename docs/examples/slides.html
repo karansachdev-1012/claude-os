@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-os in six slides</title>
+<style>
+/* Sample deck made with claude-os. No external requests; it shows guard-short.mp4 and dashboard.png from this folder. Arrow keys, space, or the buttons move between slides. */
+:root { --sky: #cfe3f1; --stone: #5d5a66; --ink: #241c2c; --grass: #7ea32a; --red: #cf2f2a; --blue: #2d4fa6; --gold: #f0b83c; --paper: #fffaf0;
+  --body: "Trebuchet MS", "Segoe UI", sans-serif; --head: "Rockwell", "Roboto Slab", "Constantia", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: var(--ink); }
+body { font-family: var(--body); color: var(--ink); overflow: hidden; display: grid; place-items: center; }
+.deck { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; }
+.slide { position: absolute; inset: 0; padding: 5.5cqw 6cqw 7cqw; visibility: hidden; background: var(--paper); display: flex; flex-direction: column; justify-content: center; }
+.slide.on { visibility: visible; }
+h1 { font: 700 7.2cqw/1.04 var(--head); letter-spacing: -.015em; }
+h2 { font: 700 4.5cqw/1.12 var(--head); letter-spacing: -.01em; max-width: 21em; margin-bottom: 3cqw; }
+p, li, td, th { font-size: 2.15cqw; line-height: 1.45; }
+.big { font-size: 2.7cqw; margin-top: 2cqw; max-width: 26em; }
+.cover { background: var(--sky); }
+.split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5cqw; align-items: center; }
+.split video, .split img { width: 100%; max-height: 43cqw; object-fit: cover; border: .7cqw solid var(--paper); border-radius: .6cqw; }
+.cover video { width: 25cqw; justify-self: end; transform: rotate(2deg); }
+.dark { background: var(--blue); color: #fff; }
+.red { background: var(--red); color: #fff; }
+code { font-family: Consolas, Menlo, monospace; font-size: .95em; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; padding: 1.15cqw 1.5cqw 1.15cqw 0; border-bottom: .15cqw solid #24192c33; vertical-align: top; }
+th { font-weight: 700; }
+ol.path { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2cqw; }
+ol.path li { background: #fff; color: var(--ink); border-radius: .6cqw; padding: 1.8cqw 1.5cqw; font-size: 1.75cqw; line-height: 1.35; }
+ol.path b { display: block; font: 700 2.3cqw/1.15 var(--head); margin-bottom: .8cqw; }
+.steps { padding-left: 3.4cqw; } .steps li { margin-bottom: 1.3cqw; font-size: 2.4cqw; }
+nav { position: absolute; right: 2.4cqw; bottom: 1.8cqw; display: flex; gap: .8cqw; align-items: center; background: var(--paper); border-radius: .6cqw; padding: .5cqw .7cqw; }
+nav button { font: 700 1.7cqw/1 var(--body); border: 0; background: var(--ink); color: #fff; padding: .8cqw 1.3cqw; border-radius: .4cqw; cursor: pointer; }
+nav button:disabled { opacity: .35; cursor: default; }
+nav button:focus-visible { outline: .3cqw solid var(--gold); outline-offset: .2cqw; }
+nav span { font-size: 1.6cqw; min-width: 3.6em; text-align: center; }
+@media print { @page { size: 16in 9in; margin: 0; } body { display: block; overflow: visible; } .deck { width: 16in; height: auto; aspect-ratio: auto; overflow: visible; } .slide { position: relative; width: 16in; height: 9in; visibility: visible; break-after: page; print-color-adjust: exact; } nav { display: none; } }
+</style>
+</head>
+<body>
+<main class="deck" aria-live="polite">
+  <section class="slide cover on" aria-label="Slide 1">
+    <div class="split">
+      <div><h1>A guard for Claude Code</h1><p class="big">claude-os adds rules, checks and a second pair of eyes to every session.</p></div>
+      <video src="guard-short.mp4" autoplay muted loop playsinline aria-label="A guard stops a worker from blowing up a castle"></video>
+    </div>
+  </section>
+  <section class="slide red" aria-label="Slide 2">
+    <h2>An assistant that can run any command can also run the wrong one</h2>
+    <p class="big">It can delete a folder, overwrite shared work, or print your keys. And it can tell you the job is finished when it isn't.</p>
+  </section>
+  <section class="slide dark" aria-label="Slide 3">
+    <h2>What happens when you ask for something</h2>
+    <ol class="path">
+      <li><b>Load</b>Lessons from earlier sessions come in</li>
+      <li><b>Route</b>A lane is suggested for this kind of task</li>
+      <li><b>Guard</b>Each command is checked before it runs</li>
+      <li><b>Verify</b>On bigger jobs, a separate agent checks the result</li>
+      <li><b>Record</b>You're reminded once if the docs weren't updated</li>
+    </ol>
+  </section>
+  <section class="slide" aria-label="Slide 4">
+    <h2>The guard says no, and says what to do instead</h2>
+    <table>
+      <tr><th>Claude tries</th><th>The guard</th><th>Do this instead</th></tr>
+      <tr><td><code>rm -rf build</code></td><td>blocks it</td><td>move it to a <code>_trash/</code> folder</td></tr>
+      <tr><td><code>git push --force</code></td><td>blocks it</td><td><code>git push --force-with-lease</code></td></tr>
+      <tr><td>write to <code>.env</code></td><td>blocks it</td><td>write <code>.env.example</code> with placeholders</td></tr>
+      <tr><td><code>git status</code></td><td>lets it through</td><td></td></tr>
+    </table>
+  </section>
+  <section class="slide" aria-label="Slide 5">
+    <div class="split">
+      <div><h2>It makes things, too</h2><p>Short videos, landing pages, app screens, dashboards, slides, diagrams, data pipelines and research. The making is done by good open-source tools, picked for the job.</p></div>
+      <img src="dashboard.png" alt="A sample bakery dashboard made with claude-os">
+    </div>
+  </section>
+  <section class="slide cover" aria-label="Slide 6">
+    <h2>Try it in three steps</h2>
+    <ol class="steps">
+      <li>Get it from <code>github.com/karansachdev-1012/claude-os</code></li>
+      <li>Run <code>.\install.ps1</code> in PowerShell on Windows</li>
+      <li>Open a new session and type <code>/setup-doctor</code></li>
+    </ol>
+  </section>
+  <nav aria-label="Slides"><button type="button" id="back">Back</button><span id="count"></span><button type="button" id="next">Next</button></nav>
+</main>
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+let at = Math.min(slides.length, Math.max(1, parseInt(location.hash.slice(1), 10) || 1)) - 1;
+function show(n) {
+  at = Math.min(slides.length - 1, Math.max(0, n));
+  slides.forEach((s, i) => s.classList.toggle("on", i === at));
+  document.getElementById("count").textContent = `${at + 1} of ${slides.length}`;
+  document.getElementById("back").disabled = at === 0;
+  document.getElementById("next").disabled = at === slides.length - 1;
+  history.replaceState(null, "", `#${at + 1}`);
+}
+document.getElementById("back").onclick = () => show(at - 1);
+document.getElementById("next").onclick = () => show(at + 1);
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && e.target.tagName !== "BUTTON")) { e.preventDefault(); show(at + 1); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(at - 1); }
+});
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+show(at);
+</script>
+</body>
+</html>

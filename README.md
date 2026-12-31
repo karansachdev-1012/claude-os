@@ -26,9 +26,29 @@ It can also rescue a screen that looks AI-made ([unslop](https://github.com/heyd
 writing sound like a person ([humanizer](https://github.com/blader/humanizer)).
 
 Many of these tools are open-source projects by other people, and they deserve the credit. claude-os
-installs them, suggests which to use, and adds the safety checks and reviews around them. Videos are
-made on your own computer and also need [ffmpeg](https://ffmpeg.org). The full list is in
+installs them, suggests which to use, and adds the safety checks and reviews around them. The full list is in
 [docs/PLUGINS.md](docs/PLUGINS.md).
+
+Videos are made on your own computer and need more setup: Python, Node, [ffmpeg](https://ffmpeg.org) and a
+[Remotion](https://www.remotion.dev) project. Minecraft videos also need textures from your own copy of the game.
+
+### Made with it
+
+Three samples, each made in Claude Code with this setup and the tools named above.
+
+<table>
+<tr>
+<td width="29%"><a href="docs/examples/guard-short.mp4"><img src="docs/examples/guard-short.webp" width="100%" alt="A 12-second cartoon: a worker pulls up a demolition plunger wired to barrels by a castle gate, a guard marches in and stops him, and he realises what he nearly did."></a></td>
+<td width="71%"><a href="docs/examples/dashboard.html"><img src="docs/examples/dashboard.png" width="100%" alt="A bakery sales dashboard with sample data. It shows bakes sold and left over each day, and suggests baking 10 fewer rye loaves each day."></a><br><br><a href="docs/examples/slides.html"><img src="docs/examples/slides.png" width="100%" alt="Four slides from a deck that introduces claude-os."></a></td>
+</tr>
+</table>
+
+- **[Short video](docs/examples/guard-short.mp4):** 12 seconds, no sound. It's our own story, built on the paper-cutout template from
+  [shorts-studio](https://github.com/fahniazz/shorts-studio-skills), with a sky from [Poly Haven](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky).
+- **[Dashboard](docs/examples/dashboard.html):** one HTML file. The shop and its numbers are made up.
+- **[Slide deck](docs/examples/slides.html):** six slides about claude-os. Use the arrow keys to move.
+
+GitHub shows the code of the last two. To see them working, download the repo and open them in a browser.
 
 ## How it works
 
@@ -170,7 +190,7 @@ claude-os/
 ├── memory/                lessons.md · audit/*.jsonl · state/ · projects/<id>.md · proposals/
 ├── scripts/               doctor.py · merge_settings.py
 ├── tests/                 test_hooks.py (49 checks)
-├── docs/                  ARCHITECTURE.md · PLUGINS.md · DECISIONS.md · RUNBOOK.md · img/
+├── docs/                  ARCHITECTURE.md · PLUGINS.md · DECISIONS.md · RUNBOOK.md · img/ · examples/
 └── install.ps1            Windows installer
 ```
 
