@@ -10,8 +10,9 @@ Context from the user (optional): $ARGUMENTS
 
 ## Steps
 1. **Reconstruct** from evidence, not feeling: scan this session for (a) corrections the user
-   made, (b) verifier REJECTs, (c) blocked hook actions (`memory/audit/<today>.jsonl`,
-   entries with `blocked`), (d) retries of the same command, (e) time sinks.
+   made, (b) verifier REJECTs, (c) blocked hook actions (`memory/audit/<UTC date>.jsonl`,
+   this session's entries with a `blocked` key; a session can span two files),
+   (d) retries of the same command, (e) time sinks.
 2. For each incident write one **lesson** in this exact shape, max 140 chars:
    `- <situation> → <do this instead> (<date>, <project-id or general>)`
    A lesson is a rule for next time, not a description of what happened.

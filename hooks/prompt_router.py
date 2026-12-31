@@ -20,7 +20,7 @@ LANES = [
     ("media", r"\b(short|shorts|reel|tiktok|video|caption|remotion|animation|voiceover|thumbnail)\b",
      "creative-divergence for the script → shorts-studio skills (local Remotion) → render → review frames"),
     ("design", r"\b(ui|ux|landing|page|poster|flyer|mockup|design|diagram|slide|deck|logo|palette|font|layout|css|tailwind|component|react|next\.?js|vite|shadcn|website|web ?app|frontend)\b",
-     "creative-divergence first → impeccable (steer/build/critique) → ui-ux-pro-max tokens → diagram-design for diagrams"),
+     "creative-divergence first → app UI: frontend-design then impeccable | marketing/landing: hallmark | existing ugly screen: unslop → ui-ux-pro-max tokens → diagram-design for diagrams → web-stack for component libs"),
     ("research", r"\b(compare|research|investigate|best|which|vs\.?|versus|market|price|cost|review|trend|latest|news|options?|recommend)\b",
      "last30days for recent → WebFetch primary sources → researcher agent → cite every claim → humanizer if prose to send"),
     ("ops", r"\b(install|setup|set up|configure|config|plugin|skill|hook|mcp|environment|env|path|node|python version|upgrade|doctor)\b",

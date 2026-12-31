@@ -64,3 +64,11 @@ search found tools that serve the no-hallucination goal better than anything ope
 
 **Consequences.** 21 plugin entries + 13 skills + 5 agents + 5 hooks. Per-turn context
 rises; `/evolve` must report unused plugins monthly and propose removals.
+
+## 2026-12-30 — Router design hint and /retro audit date
+
+**Context.** The router still suggested `impeccable` for all design work, unlike CLAUDE.md §2 and
+`/task`. `/retro` looked for the audit log by local date, but the hooks name it by UTC date.
+
+**Decision.** The router hint now names the tool per design job (app UI, marketing page, existing
+screen). `/retro` reads the UTC-dated log and filters by session.
