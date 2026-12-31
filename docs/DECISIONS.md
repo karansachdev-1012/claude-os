@@ -80,3 +80,15 @@ published before they were checked.
 
 **Decision.** `rules/engineering.md` now covers both: check every input before the first write and
 undo only what was recorded, and check a repo's content and claims before it goes public.
+
+## 2026-12-30 — Hooks cover the PowerShell tool
+
+**Context.** Claude Code has a separate `PowerShell` tool on Windows, and `Bash` hooks do not run for it.
+With Git Bash installed, a scoped `Bash(...)` deny rule like ours turns that tool off unless
+`CLAUDE_CODE_USE_POWERSHELL_TOOL=1` or a scoped `PowerShell(...)` rule is set. Without Git Bash it is the
+only shell. Source: code.claude.com/docs/en/tools-reference and /hooks, read 2026-12-30.
+
+**Decision.** The guard and audit hooks match both shells, and the guard knows the common PowerShell
+aliases. No `PowerShell(...)` deny rules were added, because one would switch the tool back on.
+
+**Consequences.** Existing installs must re-run `install.ps1` to pick up the new matcher.

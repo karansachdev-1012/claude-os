@@ -32,6 +32,9 @@ PROTECTED_FILES = re.compile(
 DESTRUCTIVE_SHELL = [
     (re.compile(r"\brm\s+-[a-zA-Z]*r[a-zA-Z]*f|\brm\s+-[a-zA-Z]*f[a-zA-Z]*r"), "rm -rf"),
     (re.compile(r"\bRemove-Item\b.*-Recurse.*-Force|\bRemove-Item\b.*-Force.*-Recurse", re.I), "Remove-Item -Recurse -Force"),
+    # Aliases and short flags (rm -r -fo), within one command; a backtick continues the line.
+    (re.compile(r"\b(?:Remove-Item|rm|ri|del|erase|rd|rmdir)\b(?=(?:[^|;&\n]|`\r?\n)*\s-r(?:e\w*)?\b)(?=(?:[^|;&\n]|`\r?\n)*\s-f(?:o\w*)?\b)", re.I),
+     "recursive forced delete"),
     (re.compile(r"\brmdir\s+/s", re.I), "rmdir /s"),
     (re.compile(r"\bdel\s+/[fq]", re.I), "del /f"),
     (re.compile(r"\bgit\s+push\b.*(--force|-f\b)(?!-with-lease)"), "git push --force"),
@@ -42,8 +45,8 @@ DESTRUCTIVE_SHELL = [
     (re.compile(r"\bDROP\s+(TABLE|SCHEMA|DATABASE|CATALOG)\b", re.I), "DROP TABLE/SCHEMA/DATABASE"),
     (re.compile(r"\bTRUNCATE\s+TABLE\b", re.I), "TRUNCATE TABLE"),
     (re.compile(r"\bformat\s+[a-z]:", re.I), "format drive"),
-    (re.compile(r"\bdiskpart\b", re.I), "diskpart"),
-    (re.compile(r"curl[^|]*\|\s*(ba)?sh\b|iwr[^|]*\|\s*iex\b|Invoke-Expression", re.I), "pipe-to-shell install"),
+    (re.compile(r"\bdiskpart\b|\bFormat-Volume\b|\bClear-Disk\b", re.I), "disk wipe"),
+    (re.compile(r"curl[^|]*\|\s*(ba)?sh\b|\b(?:iwr|irm|curl|wget|Invoke-WebRequest|Invoke-RestMethod)\b[^|]*\|\s*iex\b|\biex\s*[(\"'$&]|Invoke-Expression", re.I), "pipe-to-shell install"),
 ]
 
 # Commands that print stored credentials into the transcript, or carry a literal secret value.
@@ -51,8 +54,8 @@ LEAKY_COMMANDS = [
     (re.compile(r"\bclaude\s+mcp\s+(list|get)\b"), "claude mcp list/get prints stored MCP credentials into the session"),
     (re.compile(r"--(api[-_]?key|token|password|secret)[=\s]+(?!\$env:|\$\{?[A-Z_]|%[A-Z_]+%)['\"]?[A-Za-z0-9_\-]{12,}", re.I),
      "a literal secret value on the command line (use an environment variable reference instead)"),
-    (re.compile(r"\b(printenv|Get-ChildItem\s+env:|env)\s*$", re.I), "dumping the whole environment exposes keys"),
-    (re.compile(r"\bcat\b[^|]*\.claude\.json|Get-Content[^|]*\.claude\.json"), "printing .claude.json exposes MCP credentials"),
+    (re.compile(r"\b(printenv|(?:Get-ChildItem|gci|dir|ls)\s+(?:-Path\s+)?env:[\\/*]*|env)\s*$", re.I), "dumping the whole environment exposes keys"),
+    (re.compile(r"\b(?:cat|gc|Get-Content)\b[^|]*\.claude\.json|\btype\s+\S*\.claude\.json", re.I), "printing .claude.json exposes MCP credentials"),
 ]
 
 # Hosts/keywords that mean production. Extend in projects.json later if needed.
@@ -68,7 +71,7 @@ def main() -> None:
     sid = data.get("session_id", "")
 
     try:
-        if tool == "Bash":
+        if tool in ("Bash", "PowerShell"):
             cmd = str(ti.get("command", ""))
             check_shell(cmd, sid)
         elif tool in ("Edit", "Write", "MultiEdit", "NotebookEdit"):

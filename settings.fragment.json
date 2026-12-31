@@ -2,11 +2,11 @@
   "_comment": "Merged into ~/.claude/settings.json by install.ps1. __ROOT__ is replaced with the repo path (forward slashes). Existing keys in your settings are kept; hooks are appended, not replaced.",
   "hooks": {
     "PreToolUse": [
-      {"matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+      {"matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit",
        "hooks": [{"type": "command", "command": "python \"__ROOT__/hooks/guard.py\"", "timeout": 10}]}
     ],
     "PostToolUse": [
-      {"matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|Skill",
+      {"matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit|Skill",
        "hooks": [{"type": "command", "command": "python \"__ROOT__/hooks/audit_log.py\"", "timeout": 10}]}
     ],
     "UserPromptSubmit": [

@@ -34,7 +34,7 @@ def main() -> None:
         if any(m.lower() in path.lower() for m in KB_MARKERS):
             st["kb_synced"] = True
         save_state(sid, st)
-    elif tool == "Bash":
+    elif tool in ("Bash", "PowerShell"):
         cmd = str(ti.get("command", ""))
         import re as _re
         entry["cmd"] = _re.sub(r"(--(?:api[-_]?key|token|password|secret)[=\s]+)\S+", r"\1<redacted>", cmd)[:500]
