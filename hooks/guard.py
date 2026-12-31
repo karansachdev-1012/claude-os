@@ -32,17 +32,19 @@ PROTECTED_FILES = re.compile(
 # Where a command can start, so a word inside an option (--rm) or a message does not count.
 # Each newline is a start, so the space after one stops at the next; \s* there rescans blank lines.
 CMD = (r"(?:^|[;&|({\n]|\s-c\w*\s+[\"']?|\bcmd(?:\.exe)?\s+//?c\s+[\"']?"
-       r"|\b(?:powershell|pwsh)(?:\.exe)?\s+(?:-\w+\s+){0,10}[\"']?|\bssh\s+\S+\s+[\"']?"
+       r"|\b(?:powershell|pwsh)(?:\.exe)?\s+(?:-\w+\s+(?:\w+\s+)?){0,10}[\"']?|\bssh\s+\S+\s+[\"']?"
        r"|\b(?:docker|podman|kubectl)\s+exec\s+(?:-\S+\s+){0,10}\S+\s+(?:--\s+)?"
        r"|\bxargs(?:\s+-\S+(?:\s+(?:\d+|\{\}|%))?){0,10}\s+|\bsudo(?:\s+-\S+(?:\s+\w+)?){0,5}\s+"
-       r"|\b(?:time|nohup|command|wsl|exec|then|do|else|git)\s+|\b[A-Za-z_]\w{0,50}=\S{0,200}\s+)[^\S\n]*(?:/[^\s;|&]{0,100}/)?")
+       r"|\b(?:time|nohup|command|wsl|exec|then|do|else|git)\s+|(?<![\w-])[A-Za-z_]\w{0,50}=\S{0,200}\s+)[^\S\n]*(?:/[^\s;|&]{0,100}/)?")
 # The rest of that command. A backtick continues a PowerShell line; the limit keeps long input fast.
-ARGS = r"(?:[^|;&\n]|`\r?\n){0,500}?"
+ARGS = r"(?:[^|;&\n]|>&|`\r?\n){0,500}?"
 GIT = r"\bgit(?:\s+-[cC]\s+(?:\"[^\"]*\"|'[^']*'|[^\s\"']\S*))*\s+"
 DELETE = r"(?:Remove-Item|rm|ri|del|erase|rd|rmdir)\b"
 
 DESTRUCTIVE_SHELL = [
     (re.compile(r"\brm\s+-[a-zA-Z]*r[a-zA-Z]*f|\brm\s+-[a-zA-Z]*f[a-zA-Z]*r"), "rm -rf"),
+    (re.compile(r"(?<![\w-])rm\s+(?=(?:-\S+\s+){0,6}-(?:v?rv?|re\w*|-recursive)(?![\w-]))"
+                r"(?=(?:-\S+\s+){0,6}-(?:v?fv?|fo\w*|-force)(?![\w-]))", re.I), "rm -r -f"),
     (re.compile(r"\bRemove-Item\b(?=.{0,1000}-Recurse)(?=.{0,1000}-Force)", re.I), "Remove-Item -Recurse -Force"),
     (re.compile(rf"{CMD}{DELETE}(?={ARGS}\s-r(?:e\w*)?\b)(?={ARGS}\s-f(?:o\w*)?\b)", re.I), "recursive forced delete"),
     (re.compile(rf"\b(?:Get-ChildItem|gci|dir|ls)\b(?={ARGS}\s-r(?:e\w*)?\b){ARGS}\|\s*{DELETE}{ARGS}\s-f(?:o\w*)?\b", re.I), "recursive forced delete"),
@@ -68,8 +70,8 @@ LEAKY_COMMANDS = [
     (re.compile(r"\bclaude\s+mcp\s+(list|get)\b"), "claude mcp list/get prints stored MCP credentials into the session"),
     (re.compile(r"--(api[-_]?key|token|password|secret)[=\s]+(?!\$env:|\$\{?[A-Z_]|%[A-Z_]+%)['\"]?[A-Za-z0-9_\-]{12,}", re.I),
      "a literal secret value on the command line (use an environment variable reference instead)"),
-    (re.compile(rf"\b(?:printenv|{PS_ENV}|(?<!venv )(?<!ls )(?<!cd )(?<!mkdir )(?<!grep )(?<!rg )env)\s*$"
-                rf"|(?:\b{PS_ENV}|{CMD}(?:env|printenv))\s*\|\s*(?:sort|less|more|cat|head|tail|tee|ft|fl|Sort-Object|Format-\w+|Out-\w+)\b", re.I),
+    (re.compile(rf"\b(?:printenv|{PS_ENV}|(?<!venv )(?<!ls )(?<!cd )(?<!mkdir )(?<!grep )(?<!rg )(?<!which )(?<!command -v )(?<!venv \.)env)\s*$"
+                rf"|(?:\b{PS_ENV}|{CMD}(?<!rg -c )(?<!grep -c )(?:env|printenv))\s*\|\s*(?:sort|less|more|cat|head|tail|tee|ft|fl|Sort-Object|Format-\w+|Out-\w+)\b", re.I),
      "dumping the whole environment exposes keys"),
     (re.compile(r"\b(?:cat|gc|Get-Content)\b[^|]{0,2000}\.claude\.json|" + CMD + r"type\s+\S*\.claude\.json", re.I), "printing .claude.json exposes MCP credentials"),
 ]

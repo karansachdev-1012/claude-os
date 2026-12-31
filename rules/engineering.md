@@ -22,6 +22,12 @@
 - Before a repo goes public: fresh history, a personal-data scan, a licence, and every claim
   about someone else's project checked at its source.
 
+## Hook patterns
+- Before changing a guard regex, add samples that must block, everyday commands that must pass, and
+  long repetitive input (repeated options, quotes, blank lines) that must finish well under the hook timeout.
+- Bound every repeat, and make alternatives inside a repeat unable to match the same text.
+- Compare old and new patterns on past audit-log commands; explain every difference.
+
 ## Data engineering specifics
 - Medallion by default (bronze raw → silver conformed → gold served). State the grain of
   every table in its DDL comment.
