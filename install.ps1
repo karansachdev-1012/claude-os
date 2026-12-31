@@ -64,7 +64,7 @@ if ($Uninstall) {
   Step "Uninstall"
   Get-ChildItem "$Root\skills" -Directory | ForEach-Object { Unlink-Item "$ClaudeDir\skills\$($_.Name)" }
   Get-ChildItem "$Root\agents" -File | ForEach-Object { Unlink-Item "$ClaudeDir\agents\$($_.Name)" }
-  Get-ChildItem "$Root\rules" -File | ForEach-Object { Unlink-Item "$ClaudeDir\rules\$($_.Name)" }
+  Get-ChildItem "$Root\rules" -File | ForEach-Object { Unlink-Item "$ClaudeDir\rules\claude-os-$($_.Name)" }
   & python "$Root\scripts\merge_settings.py" $RootFwd --uninstall
   $md = "$ClaudeDir\CLAUDE.md"
   if (Test-Path $md) { (Get-Content $md) | Where-Object { $_ -notmatch 'claude-os' } | Set-Content $md; Ok "removed claude-os import from $md" }

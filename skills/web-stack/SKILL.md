@@ -1,6 +1,6 @@
 ---
 name: web-stack
-description: Chooses and wires the front-end stack and component libraries for a web app or site — React/Next/Vite, shadcn via 21st, Astryx design system, hairline interactive figures, Tailwind — and records the choice. Use when starting or restyling a web project (apps, dashboards, landing pages).
+description: Chooses and wires the front-end stack and component libraries for a web app or site — React/Next/Vite, shadcn via its CLI, Astryx design system, hairline interactive figures, Tailwind — and records the choice. Use when starting or restyling a web project (apps, dashboards, landing pages).
 argument-hint: <project> [goal]
 ---
 

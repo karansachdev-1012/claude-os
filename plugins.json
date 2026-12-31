@@ -170,7 +170,7 @@
     }
   ],
   "deliberately_skipped": {
-    "agent-reach": "copies Chrome logins into its own browser and installs via agent-run remote script; security cost too high",
+    "agent-reach": "copies a site's login from Chrome into its own local browser when needed, and installs by having the agent follow a remote file; more access than this setup wants",
     "crewAI": "second orchestration framework; Claude Code subagents already cover it",
     "onyx": "full RAG platform; more than a personal setup needs; revisit for a team chat UI",
     "rea": "reverse engineering; out of scope"
@@ -207,7 +207,7 @@
   "reference_only": {
     "autoresearch": {
       "repo": "https://github.com/karpathy/autoresearch",
-      "why": "needs an H100; its loop is implemented as skills/experiment-loop and skills/spark-tune-loop"
+      "why": "needs an NVIDIA GPU; its loop is implemented as skills/experiment-loop and skills/spark-tune-loop"
     },
     "claude-cookbooks": {
       "repo": "https://github.com/anthropics/claude-cookbooks",
@@ -215,8 +215,8 @@
     }
   },
   "watch_list": {
-    "scrolltide-ai-studio": "4 stars, template-licence limits; /evolve re-checks quarterly",
-    "visualize": "0 stars, Node 24 + 90MB TTS; /evolve re-checks quarterly",
-    "21st-dev/skill": "Snyk 2026-12-30: 21st-registry/design-sync/video HIGH (API key on command line, external service); 21st MEDIUM (reads comments from public share links, writes MCP config). Revisit if a 21st account is wanted; install only `21st`, key via env var."
+    "scrolltide-ai-studio": "skill is MIT but its library builds have a separate licence; /evolve re-checks quarterly",
+    "visualize": "needs Node 24+; optional narrator is a large download; /evolve re-checks quarterly",
+    "21st-dev/skill": "external service; publishing themes needs an API key, which its docs accept by flag or env var. Revisit if a 21st account is wanted; use the env var."
   }
 }

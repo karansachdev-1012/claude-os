@@ -9,15 +9,17 @@ hallucinate. Each repo's README was fetched and read on 2026-12-30.
 **Decisions.**
 1. One repo (`claude-os`) linked into `~/.claude`, not a pile of individually installed
    plugins. Reason: one place to version, test, and uninstall; context cost stays visible.
-2. Superpowers is the workflow backbone (official marketplace, largest adoption, full
+2. Superpowers is the workflow backbone (official marketplace, full
    lifecycle). EGM in front as the design gate (its fresh-context reviewer matches the
    verifier rule used here). Ponytail as the per-edit governor.
 3. Impeccable is the only design skill. Hallmark lists Impeccable as its inspiration;
    unslop and ui-ux-pro-max overlap. ui-ux-pro-max kept only for tokens/palettes.
-4. Agent-reach rejected on security grounds: copies Chrome logins into its own browser;
-   installs by having the agent execute a remote markdown file.
+4. Agent-reach rejected on security grounds: for sites that need a login it copies that
+   site's login from Chrome into its own local browser (its README says it stays on the
+   machine), and it installs by having the agent follow a remote markdown file.
 5. crewAI and Onyx rejected as duplicate orchestration / duplicate RAG platforms.
-6. autoresearch's loop pattern reused as `spark-tune-loop`; the repo itself needs an H100.
+6. autoresearch's loop pattern reused as `spark-tune-loop`; the repo itself needs an
+   NVIDIA GPU.
 7. Anti-hallucination made structural: Truth Protocol in CLAUDE.md + `truth-check` skill +
    verifier agent that never sees reasoning + evidence tags on claims.
 8. Self-improvement made proposal-driven: `/retro` per session, `/evolve` weekly, proposals
@@ -31,7 +33,7 @@ hallucinate. Each repo's README was fetched and read on 2026-12-30.
 guides, large per-turn context); a single mega-CLAUDE.md with no hooks (advice only, no
 enforcement); auto-applying `/evolve` proposals (unsafe drift).
 
-**Consequences.** 22 plugin entries + 13 skills + 5 agents + 5 hooks. Expect the first week to
+**Consequences.** 21 plugin entries + 13 skills + 5 agents + 5 hooks. Expect the first week to
 produce several `/retro` lessons as the lane keywords get tuned.
 
 ## Open items
@@ -56,9 +58,9 @@ search found tools that serve the no-hallucination goal better than anything ope
    library code), official **claude-code-setup**, **claude-md-management**, **github**,
    **frontend-design**, **skill-creator**, **mattpocock-skills** (Grill Me), **claude-mem**
    (off in `client: true` projects), **Databricks managed MCP** per workspace.
-4. Still out, for non-overlap reasons: agent-reach (credential copying), crewAI (second
+4. Still out, for non-overlap reasons: agent-reach (reuses Chrome logins), crewAI (second
    orchestrator), onyx (duplicate RAG platform), rea (out of scope). scrolltide and
    Visualize moved to a watch list that `/evolve` re-checks.
 
-**Consequences.** 22 plugin entries + 13 skills + 5 agents + 5 hooks. Per-turn context
+**Consequences.** 21 plugin entries + 13 skills + 5 agents + 5 hooks. Per-turn context
 rises; `/evolve` must report unused plugins monthly and propose removals.
